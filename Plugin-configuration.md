@@ -16,4 +16,4 @@ By enabling credit card components, customers can fill out their credit card inf
 Here you can provide your custom due date in days for bank transfers. This due date is sent to Mollie. Mollie will automatically expire a bank transfer payment after the configured amount of days has passed.
 
 ### Order Lifetime Days
-Here you can provide your custom order lifetime in days for bank transfers. This due date is sent to Mollie. Mollie will automatically expire an order created at Mollie after the configured amount of days has passed.
+Here you can provide your custom order lifetime in days orders. This due date is sent to Mollie. Mollie will automatically expire an order created at Mollie after the configured amount of days has passed.
