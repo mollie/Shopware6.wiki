@@ -17,3 +17,8 @@ Here you can provide your custom due date in days for bank transfers. This due d
 
 ### Order Lifetime Days
 Here you can provide your custom order lifetime in days orders. This due date is sent to Mollie. Mollie will automatically expire an order created at Mollie after the configured amount of days has passed.
+
+### Toggle failed payment method
+Here you can toggle to choose between the standard Shopware failed payments method or use the Mollie failed payments method.
+* The Shopware method shows u a failed order page where u can change the payment method by editing the order.
+* The Mollie method shows u a "Go back to the store" button or retry in the Mollie payments screen option.
