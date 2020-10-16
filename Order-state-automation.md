@@ -8,3 +8,6 @@ Here you can choose which state the order should get when the order has the paym
 
 ### Order state with a cancelled transaction
 Here you can choose which state the order should get when the order has the payment state 'cancelled'. You can choose to skip the order state, in this case, the order state will not be set automatically by the MolliePayments plugin. You can also choose between Open, In Progress, Cancelled and Completed.
+
+### Order state with an authorized transaction (v1.3.0 and higher)
+Here you can choose which state the order should get when the order has the payment state 'authorized' (e.g. Klarna payments). You can choose to skip the order state, in this case, the order state will not be set automatically by the MolliePayments plugin. You can also choose between Open, In Progress, Cancelled and Completed.
