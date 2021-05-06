@@ -1,5 +1,33 @@
-[<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/ext/logo.png">]()
+Welcome to the Wiki page of the Shopware 5 plugin for Mollie.
 
-Welcome to the Wiki page of the Shopware 6 plugin for Mollie. Here we will guide you through the need to knows about the plugin for Shopware 6. 
- 
-Read about the configuration of the plugin on [[Plugin configuration]].
+Here we will guide you through the need to knows about the plugin for Shopware 5.
+
+
+
+## Configuration
+- [Plugin Configuration](Plugin-configuration)
+- [Webhooks](Webhooks)
+
+## Payment Methods
+- [Credit Card](Credit-Card)
+
+## Headless Shop
+- [Setup](Headless-setup-in-Shopware-6)
+
+## Mixed
+- [Order State Automation](Order-state-automation)
+- [Maintenance Mode](Maintenance)
+
+
+## Developer Guide
+Using payment plugins when developing your shop is not always the easiest part.
+
+We know that it can be a hassle and thus we're trying to also make the plugin a good companion for all shop developers out there.
+Here is a list of developer features we provide.
+
+- [Webhooks locally](Dev-Webhooks)
+
+## Help
+- [Troubleshooting](Troubleshooting)
+- [Support](Support)
+- [Known Issues](Known-Issues)

@@ -1,0 +1,1 @@
+German Support: meinsupport@mollie.com | International Support: info@mollie.com
