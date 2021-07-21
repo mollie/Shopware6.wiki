@@ -2,22 +2,27 @@ Welcome to the Wiki page of the Shopware 6 plugin for Mollie.
 
 Here we will guide you through the need to knows about the plugin for Shopware 5.
 
-
-
 ## Configuration
+
 - [Plugin Configuration](Plugin-configuration)
 - [Webhooks](Webhooks)
 
 ## Payment Methods
+
 - [Credit Card](Credit-Card)
 
+## Refunds
+
+- [Refunds](Refunds)
+
 ## Headless Shop
+
 - [Setup](Headless-setup-in-Shopware-6)
 
 ## Mixed
+
 - [Order State Automation](Order-state-automation)
 - [Maintenance Mode](Maintenance)
-
 
 ## Developer Guide
 Using payment plugins when developing your shop is not always the easiest part.

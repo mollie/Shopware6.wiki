@@ -13,7 +13,7 @@ Mollie Plugin
 ## Payment Methods
 - [Credit Card](Credit-Card)
 
-##Refunds
+## Refunds
 - [Refunds](Refunds)
 
 ## Headless Shop
