@@ -8,6 +8,7 @@ Mollie Plugin
 
 ## Configuration
 - [Plugin Configuration](Plugin-configuration)
+- [Payment Configuration](Payment-Configuration)
 - [Webhooks](Webhooks)
 
 ## Payment Methods
