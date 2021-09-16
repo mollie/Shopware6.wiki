@@ -11,6 +11,7 @@ Mollie Plugin
 - [Webhooks](Webhooks)
 
 ## Payment Methods
+- [Apple Pay Direct](Apple-Pay-Direct)
 - [Credit Card](Credit-Card)
 
 ## Mixed

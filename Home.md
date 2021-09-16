@@ -9,6 +9,7 @@ Here we will guide you through the need to knows about the plugin for Shopware 5
 
 ## Payment Methods
 
+- [Apple Pay Direct](Apple-Pay-Direct)
 - [Credit Card](Credit-Card)
 
 
