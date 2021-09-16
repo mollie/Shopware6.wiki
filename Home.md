@@ -9,9 +9,22 @@ Here we will guide you through the need to knows about the plugin for Shopware 5
 
 ## Payment Methods
 
+- [Apple Pay](Apple-Pay)
 - [Apple Pay Direct](Apple-Pay-Direct)
+- [Bancontact](Bancontact)
+- [Belfius](Belfius)
 - [Credit Card](Credit-Card)
-
+- [EPS](EPS)
+- [Giropay](Giropay)
+- [iDEAL](iDEAL)
+- [KBC / CBC](KBC-CBC)
+- [Klarna Pay Later](Klarna-Pay-Later)
+- [Klarna Slice It](Klarna-Slice-It)
+- [PayPal](PayPal)
+- [Przelewy24](Przelewy24)
+- [SEPA Bank Transfer](SEPA-Bank-Transfer)
+- [SEPA Direct Debit](SEPA-Direct-Debit)
+- [SOFORT](SOFORT)
 
 ## Mixed
 
