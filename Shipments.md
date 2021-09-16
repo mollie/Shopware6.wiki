@@ -14,4 +14,4 @@ Now simply select the `Delivery Status: Shipped` in the dropdown in Shopware.
 Your order should now be automatically marked as shipped in the Mollie Dashboard.
 If the payment status was "authorized", it should also switch to "paid" as soon as everything is processed.
 
-[<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipments-admin.png">]()
+[<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipments_admin.png">]()
