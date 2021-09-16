@@ -5,6 +5,10 @@ Mollie Plugin
 
 [**HOME**](Home)
 
+## Installation
+
+- [Installation](Installation)
+
 
 ## Configuration
 - [Plugin Configuration](Plugin-configuration)
