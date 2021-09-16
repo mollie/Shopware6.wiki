@@ -53,7 +53,7 @@ To add these methods, either set a LIVE or TEST API Key and make sure the Test M
 Congratulations, that's it!
 If you now enable the new payment methods and assign them to your sales channel, it should already work.
 
-Please see our section on [plugin configuration](Plugin-Configuration.md) to get more out of the plugin
+Please see our section on [plugin configuration](Plugin-configuration.md) to get more out of the plugin
 and adjust it to fit your business.
 
 
