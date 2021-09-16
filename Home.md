@@ -11,19 +11,15 @@ Here we will guide you through the need to knows about the plugin for Shopware 5
 
 - [Credit Card](Credit-Card)
 
-## Refunds
-
-- [Refunds](Refunds)
-
-## Headless Shop
-
-- [Setup](Headless-setup-in-Shopware-6)
 
 ## Mixed
 
+- [Shipments](Shipments)
+- [Refunds](Refunds)
 - [Order State Automation](Order-state-automation)
 - [Maintenance Mode](Maintenance)
-
+- [Headless Setup](Headless-setup-in-Shopware-6)
+- 
 ## Developer Guide
 Using payment plugins when developing your shop is not always the easiest part.
 

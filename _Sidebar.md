@@ -13,15 +13,13 @@ Mollie Plugin
 ## Payment Methods
 - [Credit Card](Credit-Card)
 
-## Refunds
-- [Refunds](Refunds)
-
-## Headless Shop
-- [Setup](Headless-setup-in-Shopware-6)
-
 ## Mixed
+
+- [Shipments](Shipments)
+- [Refunds](Refunds)
 - [Order State Automation](Order-state-automation)
 - [Maintenance Mode](Maintenance)
+- [Headless Setup](Headless-setup-in-Shopware-6)
 
 ## Developer Guide
 - [Webhooks locally](Dev-Webhooks)
