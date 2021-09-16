@@ -48,6 +48,7 @@ We know that it can be a hassle and thus we're trying to also make the plugin a 
 Here is a list of developer features we provide.
 
 - [Webhooks locally](Dev-Webhooks)
+- [Apple Pay Development](Dev-Apple-Pay)
 
 ## Help
 - [Troubleshooting](Troubleshooting)
