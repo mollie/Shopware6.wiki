@@ -27,7 +27,8 @@ Mollie Plugin
 - [SEPA Bank Transfer](SEPA-Bank-Transfer)
 - [SEPA Direct Debit](SEPA-Direct-Debit)
 - [SOFORT](SOFORT)
-- 
+
+
 ## Mixed
 
 - [Shipments](Shipments)
