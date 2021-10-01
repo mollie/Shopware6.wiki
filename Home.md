@@ -47,6 +47,10 @@ Using payment plugins when developing your shop is not always the easiest part.
 We know that it can be a hassle and thus we're trying to also make the plugin a good companion for all shop developers out there.
 Here is a list of developer features we provide.
 
+If you want to develop and contribute, please see also this page about installation, setup, dev tools and more:
+https://github.com/mollie/Shopware6/blob/master/CONTRIBUTING.md
+
+
 - [Webhooks locally](Dev-Webhooks)
 - [Apple Pay Development](Dev-Apple-Pay)
 
