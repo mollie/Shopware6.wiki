@@ -14,6 +14,11 @@
 - [Refunds](#refunds)
 
 
+> This payment method has been added with 1.5.5
+> The current version of the plugin does not automatically add new payment methods on updates.
+> Until this is improved, you need to reinstall the plugin. Please keep in mind, to keep your plugin data when doing this!
+
+
 ## Overview
 
 Mollie lets you easily accept payments in your online shop using Eco-, gift- and meal 
