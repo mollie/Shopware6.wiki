@@ -59,3 +59,4 @@ https://github.com/mollie/Shopware6/blob/master/CONTRIBUTING.md
 - [Troubleshooting](Troubleshooting)
 - [Support](Support)
 - [Known Issues](Known-Issues)
+- [Compatibility Issues](Compatibility-Issues)
