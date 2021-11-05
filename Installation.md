@@ -45,7 +45,10 @@ It's time to configure your plugin to make it work in your shop.
 
 The plugin will create Shopware payment methods that can be used like any other payment methods.
 
-To add these methods, either set a LIVE or TEST API Key and make sure the Test Mode matches your entered key.
+> Please keep in mind, that you can only use payment methods in Shopware, that are unlocked and enabled in your Mollie Dashboard.
+
+Now configure your LIVE or TEST API keys in the plugin configuration, setup "test mode" or "live mode" and assign your
+Shopware payment methods to your Sales Channel.
 
 
 

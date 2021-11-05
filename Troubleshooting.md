@@ -5,7 +5,12 @@ Let us know, if anything is missing!
 - [Payment Methods](#payment-methods)
   - [Payment Method not existing](#payment-method-not-existing)
 - [Orders](#Orders)
-    - [Order is refunded but stays paid](#Order-is-refunded-but-stays-paid)
+    - [Order Error Payment Method not enabled](#order-error-payment-method-not-enabled)
+    - [Order is refunded but stays paid](#order-is-refunded-but-stays-paid)
+
+
+
+
 
   
 ## Payment Methods
@@ -17,6 +22,21 @@ Please keep in mind, to keep your plugin data when doing this!
 
 
 ## Orders
+
+### Order Error Payment Method not enabled
+
+If orders of a certain payment method do not work at all, it could be that the logs show an error like this
+
+```
+The payment method is not enabled in your website profile
+```
+
+This means, that the payment method is not enabled in Mollie itself.
+So Shopware might be configured correctly, but you also have to login to your Mollie Dashboard and make sure that
+the payment method is also enabled there.
+
+Please note, some payment methods need to be verified if you meet the requirements to be able to use them.
+
 
 ### Order is refunded but stays paid
 
