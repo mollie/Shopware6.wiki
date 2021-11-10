@@ -37,7 +37,7 @@ If the customer presses the button "Submit order" when components are enabled,
 the payment process is triggered at Mollie and the customer will be
 navigated directly to the checkout finish page of Shopware without seeing a Mollie payment page.
 
-Credit card data is never stored in shopware whether components are activated or not.
+Credit card data is never stored in Shopware whether components are activated or not.
 
 
 ## Workflow
