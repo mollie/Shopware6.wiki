@@ -6,8 +6,9 @@
 - [Overview](#overview)
 - [Configuration](#configuration)
     - [Components](#components)
+- [Workflow](#workflow)
+- [What to consider](#what-to-consider)
 - [Troubleshooting](#troubleshooting)
-
 
 
 ## Overview
@@ -27,22 +28,22 @@ Please also verify that the payment method is enabled within your Mollie Dashboa
 
 
 ### Components
-If you activate credit card components in the administration, 
-the payment process becomes faster for your customers. 
-The data for the credit card is directly asked in the checkout process. 
+If you activate credit card components in the administration, the payment process becomes faster for your customers. 
+The data for the credit card is directly asked in the checkout process within the Shopware page/theme.
+Without components, the data is always asked on the Mollie payment page.
+So components are only an optional addon.
 
-If the customer presses the button "Submit order" the payment process is triggered at Mollie and the customer will be
-lead to the checkout finish page of Shopware.
-
-If you deactivate credit card components, your customer will be led to the Mollie payment page. 
-Here he may add the credit card number and afterwards he is led back to the checkout finish page of shopware.
+If the customer presses the button "Submit order" when components are enabled, 
+the payment process is triggered at Mollie and the customer will be
+navigated directly to the checkout finish page of Shopware without seeing a Mollie payment page.
 
 Credit card data is never stored in shopware whether components are activated or not.
 
 
 ## Workflow
 
-If the user decides to pay using credit card, he will be redirected to the Mollie page where data can be entered if no credit card components are used.
+If the user decides to pay using credit card, he will be redirected to the Mollie page where data can be entered if 
+no credit card components are used.
 
 After a successful payment, the user will be redirected back to your Shopware shop.
 
