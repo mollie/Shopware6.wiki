@@ -3,7 +3,20 @@
 </p>
 
 
-Mollie allows you to quickly and easily accept payments through credit cards, the most widely used online payment method in the world. It only takes 10 minutes to start receiving payments through credit card and there are no hidden fees involved. You only pay for successful transactions.
+- [Overview](#overview)
+- [Configuration](#configuration)
+    - [Components](#components)
+- [Troubleshooting](#troubleshooting)
+
+
+
+## Overview
+
+Mollie allows you to quickly and easily accept payments through credit cards, the most widely used online payment method in the world.
+It only takes 10 minutes to start receiving payments through credit card and there are no hidden fees involved. 
+
+You only pay for successful transactions.
+
 
 ## Configuration
 
