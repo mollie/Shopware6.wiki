@@ -23,6 +23,7 @@ You can test if Apple Pay is available for you by opening this page with your br
 ## Configuration
 The Apple Pay payment method can be enabled in the Shopware payment methods.
 Activate it, and make sure it's assigned to your Sales Channels.
+Please also verify that the payment method is enabled within your Mollie Dashboard.
 
 
 > The Mollie plugin will make sure to automatically hide the payment method on the payment selection page, 

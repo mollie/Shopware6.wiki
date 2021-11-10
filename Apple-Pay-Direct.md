@@ -64,6 +64,7 @@ You can test if Apple Pay is available for you by opening this page with your br
 Apple Pay Direct requires the payment method "Apple Pay" to be active and assigned to your Sales Channel.
 In addition to this, you need to enable the "Apple Pay Direct" option in the plugin configuration of Mollie.
 
+Please also verify that the payment method "Apple Pay" is enabled within your Mollie Dashboard.
 
 
 #### Shipping Method

@@ -14,6 +14,8 @@ Klarna Pay Later allows your customers to order in your shop, and pay the amount
 Klarna Pay Later is integrated like every other payment method in Shopware.
 Just activate it, and make sure it's assigned to your Sales Channels.
 
+Please also verify that the payment method is enabled within your Mollie Dashboard.
+
 
 ## Workflow
 When a user starts a checkout with Klarna, the Mollie Plugin will send the whole order information (customer + line items) to Klarna for further verification.

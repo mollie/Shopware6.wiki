@@ -44,7 +44,9 @@ In addition to have the full experience of the feature, Shopware 6.3.x or higher
 Voucher is integrated like every other payment method in Shopware.
 Just activate it, and make sure it's assigned to your Sales Channels.
 
-Please note, it will only be visible, if at least 1 product is in the cart, that allows a voucher payment.
+Please also verify that the payment method is enabled within your Mollie Dashboard.
+
+Note, it will only be visible, if at least 1 product is in the cart, that allows a voucher payment.
 
 [<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/voucher/payment-method.png">]()
 

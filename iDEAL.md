@@ -9,6 +9,8 @@ Mollie allows you to quickly and easily accept payments through iDEAL, the most 
 iDEAL is integrated like every other payment method in Shopware.
 Just activate it, and make sure it's assigned to your Sales Channels.
 
+Please also verify that the payment method is enabled within your Mollie Dashboard.
+
 
 ## Workflow
 

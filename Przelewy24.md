@@ -9,6 +9,7 @@ Przelewy24 supports 165 banks and several other payment methods, and is therefor
 Przelewy24 is integrated like every other payment method in Shopware.
 Just activate it, and make sure it's assigned to your Sales Channels.
 
+Please also verify that the payment method is enabled within your Mollie Dashboard.
 
 ## Workflow
 

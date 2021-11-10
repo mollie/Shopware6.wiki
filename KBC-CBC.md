@@ -9,6 +9,8 @@ Mollie allows you to quickly and easily accept payments through the KBC/CBC Paym
 KBC/CBC is integrated like every other payment method in Shopware.
 Just activate it, and make sure it's assigned to your Sales Channels.
 
+Please also verify that the payment method is enabled within your Mollie Dashboard.
+
 ## Workflow
 If the user decides to pay using KBC/CBC, he will be redirected to the Mollie page
 where data can be entered.

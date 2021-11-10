@@ -10,6 +10,7 @@ Mollie allows you to accept payments from 34 countries quickly and easily throug
 Bank Transfer is integrated like every other payment method in Shopware.
 Just activate it, and make sure it's assigned to your Sales Channels.
 
+Please also verify that the payment method is enabled within your Mollie Dashboard.
 
 ## Workflow
 

@@ -13,6 +13,8 @@ You only pay for successful transactions, no hidden fees involved.
 Giropay is integrated like every other payment method in Shopware.
 Just activate it, and make sure it's assigned to your Sales Channels.
 
+Please also verify that the payment method is enabled within your Mollie Dashboard.
+
 ## Workflow
 If the user decides to pay using Giropay, he will be redirected to the Mollie page
 where data can be entered.

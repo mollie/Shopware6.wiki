@@ -10,6 +10,8 @@ This makes EPS the main bank transfer payment method in Austria and highly popul
 EPS is integrated like every other payment method in Shopware.
 Just activate it, and make sure it's assigned to your Sales Channels.
 
+Please also verify that the payment method is enabled within your Mollie Dashboard.
+
 ## Workflow
 If the user decides to pay using EPS, he will be redirected to the Mollie page
 where data can be entered.

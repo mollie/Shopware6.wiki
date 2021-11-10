@@ -13,6 +13,7 @@ a leading prepaid payment method in 43 countries. There are no hidden fees invol
 Paysafecard is integrated like every other payment method in Shopware.
 Just activate it, and make sure it's assigned to your Sales Channels.
 
+Please also verify that the payment method is enabled within your Mollie Dashboard.
 
 ## Workflow
 
