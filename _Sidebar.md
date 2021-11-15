@@ -27,6 +27,7 @@ Mollie Plugin
 - [iDEAL](iDEAL)
 - [KBC / CBC](KBC-CBC)
 - [Klarna Pay Later](Klarna-Pay-Later)
+- [Klarna Pay Now](Klarna-Pay-Now)
 - [Klarna Slice It](Klarna-Slice-It)
 - [PayPal](PayPal)
 - [Paysafecard](Paysafecard)

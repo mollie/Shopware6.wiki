@@ -26,6 +26,7 @@ Here we will guide you through the need to knows about the plugin for Shopware 6
 - [iDEAL](iDEAL)
 - [KBC / CBC](KBC-CBC)
 - [Klarna Pay Later](Klarna-Pay-Later)
+- [Klarna Pay Now](Klarna-Pay-Now)
 - [Klarna Slice It](Klarna-Slice-It)
 - [PayPal](PayPal)
 - [Paysafecard](Paysafecard)
