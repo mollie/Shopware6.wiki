@@ -50,8 +50,8 @@ If you skip the quantity the full position of that article is being shipped.
 
 ```ruby 
 # Ship the full position of the article
-https://my-shop.domain/api/mollie/ship/item?order=(swOrderNumber)&article=(swArticleNumber)
+https://my-shop.domain/api/mollie/ship/item?order=(swOrderNumber)&item=(swArticleNumber)
 
 # Ship only 2 items of that article position
-https://my-shop.domain/api/mollie/ship/item?order=(swOrderNumber)&article=(swArticleNumber)&quantity=2
+https://my-shop.domain/api/mollie/ship/item?order=(swOrderNumber)&item=(swArticleNumber)&quantity=2
 ```
