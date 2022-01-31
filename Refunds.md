@@ -35,7 +35,7 @@ You can refund the full order by using the `Mollie Actions` button and open the 
 
 This will open a dialog that helps you to either refund the full amount of the order, or just a partial amount.
 
-<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/refund/partial_refunds_modal_open.png" width="600px"/>
+<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/refund/partial_refunds_modal_open.png" width="450px"/>
 
 <hr />
 
