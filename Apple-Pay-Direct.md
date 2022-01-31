@@ -8,6 +8,7 @@
     - [Shop Requirements](#shop-requirements)
     - [Browser Requirements](#browser-requirements)
 - [Configuration](#configuration)
+    - [Domain Verification File](#domain-verification-file)
     - [Shipping Method](#shipping-method)
     - [Currencies](#currencies)
     - [Risk Management](#risk-management)
@@ -66,6 +67,13 @@ In addition to this, you need to enable the "Apple Pay Direct" option in the plu
 
 Please also verify that the payment method "Apple Pay" is enabled within your Mollie Dashboard.
 
+#### Domain Verification File
+To have Apple Pay Direct working properly, your server needs to have a downloaded domain verification file for Apple.
+This is all done automatically by the Mollie plugin.
+There should be a file existing in the folder `./public/.well-known/`. This file needs to be publicily available (for Apple).
+
+If your file isn't existing, or if you might want to update it (in case Mollie changed it), you can use the available CLI command to do this.
+Please see our [Commands](Commands) page for more.
 
 #### Shipping Method
 The Apple Pay sheet will automatically consider and display available shipping methods and costs for the customer.
