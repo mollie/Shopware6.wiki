@@ -17,24 +17,14 @@ International customers are requested to use: [info@mollie.com](mailto:info@moll
 #### How to help us?
 
 ##### Logs
-We may ask you to provide us some Mollie logs of your Shopware system.
-You can find these in the Shopware Administration as visible on the screenshot.
+We may ask you to provide some Mollie logs of your Shopware system.
+You can find these in the folder `var/log` in your Shopware installation, next to the Shopware default logs, and logs of other plugins.
+The Mollie logs have a prefix "mollie_".
 
-It's not yet the perfect thing for us, but for now it can be used in that way.
-
-Open the Administration -> Settings -> System -> Event Logs.
-
-Here search for "mollie" or try to navigate around by searching for the time of the problem.
-You should normally see an error like the one from our screenshot, if a problem has happened.
-
-This is what we need.
-
-If you want to get more insight on upcoming events and errors you might want to open
+If you want to get more insight on events and errors you might want to open
 your plugin configuration and enable the "Debug Logs" feature.
 
 Please consider this will use more disk space.
-
-[<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/logs.png">]()
 
 
 <hr />

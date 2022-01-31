@@ -45,7 +45,8 @@ Mollie Plugin
 - [Order State Automation](Order-state-automation)
 - [Maintenance Mode](Maintenance)
 - [Headless Setup](Headless-setup-in-Shopware-6)
-
+- [Flow Builder](Flow-Builder)
+- 
 ## Developer Guide
 - [Webhooks locally](Dev-Webhooks)
 - [Apple Pay Development](Dev-Apple-Pay)

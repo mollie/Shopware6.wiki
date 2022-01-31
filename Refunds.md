@@ -1,10 +1,11 @@
 
 - [Overview](#Overview)
-- [Full refunds](#full-refunds)
-- [Partial refunds](#partial-refunds)
+- [Refunding an order](#refunding-an-order)
+  - [1. Administration](#1-administration)
+  - [2. Shopware API](#2-shopware-api)
 - [Troubleshooting](#troubleshooting)
     - [Refund with Discounts and Promotions](#refund-with-discounts-and-promotions)
-
+    
 
 ## Overview
 
@@ -17,14 +18,20 @@ In this time you may cancel the refund if you want.
 After that time has passed however, a webhook will be fired which automatically updates the orders in Shopware accordingly.
 
 
-## Full refunds
+
+## Refunding an order
+
+
+## 1. Administration
+
+### Full refunds
 
 Full refunds may be done, if you set the payment status of an order to refunded. 
 
 Afterwards Mollie is notified to execute a full refund.
 
 
-## Partial refunds
+### Partial refunds
 
 Partial refunds may be done in the administration in the order detail page. 
 
@@ -50,6 +57,39 @@ A little context menu opening.
 
 Click on "Cancel this refund" and the refund is cancelled at Mollie.
 
+
+## 2. Shopware API
+
+You can also use our simple HTTP API endpoints to trigger either a full or a partial refunds.
+This is a perfect combination if you have automatic processes or other tools that you want to integrate.
+
+Mollie uses the Shopware 6 API.
+This means that the credentials and tokens for the Shopware API are required to trigger these actions.
+
+
+### Full Refund
+Use this URL and provide the Shopware order number to start a full refund of your order.
+You can also add a custom description, so you know what this refund was all about.
+
+```ruby 
+# Full Refund
+https://my-shop.domain/api/mollie/refund/order?number=(swOrderNumber)
+
+# Full Refund with custom description
+https://my-shop.domain/api/mollie/refund/order?number=(swOrderNumber)&description=(description)
+```
+
+### Partial Refund
+Use this URL and provide the Shopware order number as well as a custom amount for the partial refund.
+The custom description parameter is also available here.
+
+```ruby 
+# Partial Refund
+https://my-shop.domain/api/mollie/refund/order?number=(swOrderNumber)&amount=(amount)
+
+# Partial Refund with custom description
+https://my-shop.domain/api/mollie/refund/order?number=(swOrderNumber)&amount=(amount)&description=(description)
+```
 
 
 # Troubleshooting
