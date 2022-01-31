@@ -43,6 +43,7 @@ Here we will guide you through the need to knows about the plugin for Shopware 6
 
 ## Mixed
 
+- [Commands](Commands)
 - [Shipments](Shipments)
 - [Refunds](Refunds)
 - [Order State Automation](Order-state-automation)

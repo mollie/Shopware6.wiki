@@ -40,6 +40,7 @@ Mollie Plugin
 
 ## Mixed
 
+- [Commands](Commands)
 - [Shipments](Shipments)
 - [Refunds](Refunds)
 - [Order State Automation](Order-state-automation)

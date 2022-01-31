@@ -119,9 +119,21 @@ Besides this, here are a few things that can go wrong.
 
 
 
-
 #### Payment not working
 It could be that a payment might not work. You might even get a weird error in your logs like "Apple Pay payment service is temporarily down".
 This could mean the card that is used for Apple Pay is currently not supported by Mollie due to some encryption methods.
 That might involve cards issued by N26, or other.
 In this case, please contact the Mollie support, they can see what happens.
+
+
+#### Domain Validation not working
+If you get a weird problem about Apple not being able to verify your domain, then please make sure if the domain verification file
+is existing in the folder `./public/.well-known` and can be opened in your browser with HTTP Status Code 200.
+It will be automatically downloaded when installing the plugin, but you can also do this manually with the CLI command that downloads
+the latest file to your server.
+
+Please see our [Commands](Commands) page for more.
+
+> Please note, even if you have the file existing, downloading it again might still solve the problem.
+> If Mollie changes the verification file, you might need to update it too on your server.
+> 
