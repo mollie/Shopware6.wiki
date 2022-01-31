@@ -41,8 +41,12 @@ This will open a dialog that helps you to either refund the full amount of the o
 
 Click on `Refund` and the plugin should automatically start the process.
 
+
 > Please note, that it may take up to 2 hours until you receive a webhook with the refund payment status. 
 > Until that, you can simply cancel any pending refunds.
+
+
+### Cancel Pending Refunds 
 
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/refund/partial_refunds_modal_pending_refunds.png" width="600px"/>
 
