@@ -4,6 +4,7 @@
   - [1. Administration](#1-administration)
   - [2. Automatic Shipping](#2-automatic-shipping)
   - [3. Shopware API](#3-shopware-api)
+  - [4. Flow Builder](#4-flow-builder)
 - [Tracking Information](#Tracking-Information)
 
 
@@ -90,6 +91,24 @@ https://my-shop.domain/api/mollie/ship/item?order=(swOrderNumber)&item=(swArticl
 # Ship only 2 items of that article position
 https://my-shop.domain/api/mollie/ship/item?order=(swOrderNumber)&item=(swArticleNumber)&quantity=2
 ```
+
+
+## 4. Flow Builder
+
+The Mollie plugin offers a separate action for the Shopware Flow Builder.
+This helps you to trigger full shipments based on trigger events and conditions within the Shopwar eco-system.
+
+You can read more about the Flow Builder here: [Flow Builder Integration](Flow-Builder)
+
+To create a new shipment based on Flow Builder, just use the action "Ship Order (Mollie)".
+This configuration window will tell you everything you need to take care off, such as disabling any additional
+automations that might interfere with this action.
+
+That's it :)
+
+<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipment/flowbuilder-action.png" width="600px"/>
+
+
 
 
 ## Tracking Information
