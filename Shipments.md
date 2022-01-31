@@ -27,14 +27,15 @@ We have prepared the `Mollie Actions` for you, that contain options to ship the 
 > This feature is enabled, as long as the order has not yet been shipped. 
 
 
-<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipment/mollie-actions.png" width="300px"/>
+<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipment/mollie-actions.png" width="500px"/>
 
 <hr />
 
 Just click on the `Mollie Actions` shipment or directly on the shipping of a specific `line item`.
 
-[<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipment/mollie-item-actions.png">]()
+<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipment/mollie-item-actions.png" width="500px"/>
 
+<hr />
 
 This will bring up a dialog where you can enter the quantity to be shipped, along with additional tracking information.
 
