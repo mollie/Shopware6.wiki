@@ -58,7 +58,8 @@ Your shipment in Mollie should automatically be created for you.
 
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipment/shipments_admin.png" width="500px"/>
 
-<hr />
+
+
 
 
 ## 3. Shopware API
@@ -140,7 +141,8 @@ If you have multiple tracking codes, you can simply click on either of them to l
 
 Don't forget, you can always edit the tracking information before sending it, or even completely disable them again.
 
-[<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipment/ship-with-codes.png">]()
+<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipment/ship-with-codes.png" width="600px"/>
+
 
 Ship the order and you should now immediately see the shipment along with tracking information in the Mollie Dashboard.
 
