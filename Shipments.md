@@ -27,7 +27,7 @@ We have prepared the `Mollie Actions` for you, that contain options to ship the 
 > This feature is enabled, as long as the order has not yet been shipped. 
 
 
-<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipment/mollie-actions.png" width="500px"/>
+<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipment/mollie-actions.png" width="600px"/>
 
 <hr />
 
@@ -41,7 +41,10 @@ This will bring up a dialog where you can enter the quantity to be shipped, alon
 
 > You can read more about Tracking Information later on this page.
 
-[<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipment/ship-dialog.png">]()
+
+<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipment/ship-dialog.png" width="500px"/>
+
+<hr />
 
 Ship the order, and you should immediately see this information in the Mollie Dashboard.
 
@@ -53,8 +56,9 @@ Your shipment in Mollie should automatically be created for you.
 
 > Please note, this will also work for transitions through the API or other parts of your Shopware system.
 
-[<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipments_admin.png">]()
+<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipment/shipments_admin.png" width="500px"/>
 
+<hr />
 
 
 ## 3. Shopware API
