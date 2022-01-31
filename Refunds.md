@@ -24,31 +24,27 @@ After that time has passed however, a webhook will be fired which automatically 
 
 ## 1. Administration
 
-### Full refunds
+To start a new refund with the Administration, just Open the order details in the Shopware Administration.
 
-Full refunds may be done, if you set the payment status of an order to refunded. 
+You can refund the full order by using the `Mollie Actions` button and open the refund for the order.
 
-Afterwards Mollie is notified to execute a full refund.
+<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/refund/mollie-actions.png" width="600px"/>
 
+<hr />
 
-### Partial refunds
+This will open a dialog that helps you to either refund the full amount of the order, or just a partial amount.
 
-Partial refunds may be done in the administration in the order detail page. 
+<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/refund/partial_refunds_modal_open.png" width="600px"/>
 
-There is a new button "Refund through mollie" in the order lines section.
-This will open the refund management tool of the order.
+<hr />
 
-[<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/ext/partial_refunds_overview_order.png">]()
+Click on `Refund` and the plugin should automatically start the process.
 
-Clicking on the button opens a new modal with a quick overview over the mollie payments and refunds for this order.
+> Please note, that it may take up to 2 hours until you receive a webhook with the refund payment status. 
+> Until that, you can simply cancel any pending refunds.
 
-[<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/ext/partial_refunds_modal_open.png">]()
+<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/refund/partial_refunds_modal_pending_refunds.png" width="600px"/>
 
-There you may enter an amount that should be refunded.
-
-Beware it takes up to 2 hours before a refund is done by Mollie. In the meantime the refunds are marked as "pending". 
-
-[<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/ext/partial_refunds_modal_pending_refunds.png">]()
 
 Pending refunds may be cancelled by you in the Shopware administration or in the Mollie dashboard.
 
