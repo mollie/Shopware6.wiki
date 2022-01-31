@@ -30,14 +30,15 @@ These settings are related to different modes and settings of the plugin.
 
 
 ### Components
-| Configuration | Default |Description |
-| --- | --- | --- |
-| Credit Card Components | ON | Here you can enable Mollie's credit card components, which enables a form in the checkout where a customer can fill out it's credit card details right in the checkout process. Read more about the credit card components here: https://docs.mollie.com/guides/mollie-components/overview |
-| Enable Apple Pay Direct | OFF | If Apple Pay is active in your shop, you can also enable this integration to show Apple Pay buttons directly within your shop for a smooth checkout experience.  |
-| Bank Transfer Due Date Days | - | Here you can provide your custom due date in days for bank transfers. This due date is sent to Mollie. Mollie will automatically expire a bank transfer payment after the configured amount of days has passed. |
-| Order Lifetime Days | - | Here you can provide your custom order lifetime in days orders. This due date is sent to Mollie. Mollie will automatically expire an order created at Mollie after the configured amount of days has passed. |
-| Use Standard Failed Payment Redirect | OFF | If enabled, the default Shopware behaviour is done on failed payments. If disabled, Mollie will guide the user to the Mollie payment page for an easy selection of another payment method to retry the payment. |
-| Create Customers at Mollie | ON | If enabled, the plugin will automatically create customers in your Mollie Dashboard and link the orders and transactions to these customers.  |
+| Configuration                        | Default |Description |
+|--------------------------------------|---------| --- |
+| Credit Card Components               | ON      | Here you can enable Mollie's credit card components, which enables a form in the checkout where a customer can fill out it's credit card details right in the checkout process. Read more about the credit card components here: https://docs.mollie.com/guides/mollie-components/overview |
+| Enable Apple Pay Direct              | OFF     | If Apple Pay is active in your shop, you can also enable this integration to show Apple Pay buttons directly within your shop for a smooth checkout experience.  |
+| Bank Transfer Due Date Days          | -       | Here you can provide your custom due date in days for bank transfers. This due date is sent to Mollie. Mollie will automatically expire a bank transfer payment after the configured amount of days has passed. |
+| Order Lifetime Days                  | -       | Here you can provide your custom order lifetime in days orders. This due date is sent to Mollie. Mollie will automatically expire an order created at Mollie after the configured amount of days has passed. |
+| Use Standard Failed Payment Redirect | OFF     | If enabled, the default Shopware behaviour is done on failed payments. If disabled, Mollie will guide the user to the Mollie payment page for an easy selection of another payment method to retry the payment. |
+| Create Customers at Mollie           | ON      | If enabled, the plugin will automatically create customers in your Mollie Dashboard and link the orders and transactions to these customers.  |
+| Automatic Shipping                   | ON      | If enabled, the plugin will automatically trigger a shipment at Mollie when the delivery status transitions to 'shipped'. |
 
 
 
