@@ -2,7 +2,9 @@
 - [Overview](#Overview)
 - [Shipping an order](#Shipping-an-order)
   - [1. Administration](#1-administration)
-  - [2. Shopware API](#2-shopware-api)
+  - [2. Automatic Shipping](#2-automatic-shipping)
+  - [3. Shopware API](#3-shopware-api)
+- [Tracking Information](#Tracking-Information)
 
 
 ## Overview
@@ -14,20 +16,45 @@ If you work with payments by Klarna, such as "Pay Later" or "Slice It", shipping
 As soon as you have a valid (authorized, paid, ...) order in Mollie, you can start to "ship" your items.
 This can be done in the Administration of Shopware.
 
+
 ## Shipping an order
 
 ## 1. Administration
 
 To ship an order, open the Administration and navigate to the detail page of your order.
-Now simply select the `Delivery Status: Shipped` in the dropdown in Shopware.
+We have prepared the `Mollie Actions` for you, that contain options to ship the order.
 
-Your order should now be automatically marked as shipped in the Mollie Dashboard.
-If the payment status was "authorized", it should also switch to "paid" as soon as everything is processed.
+> This feature is enabled, as long as the order has not yet been shipped. 
+
+
+[<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipment/mollie-actions.png">]()
+
+Just click on the `Mollie Actions` shipment or directly on the shipping of a specific `line item`.
+
+[<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipment/mollie-item-actions.png">]()
+
+
+This will bring up a dialog where you can enter the quantity to be shipped, along with additional tracking information.
+
+> You can read more about Tracking Information later on this page.
+
+[<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipment/ship-dialog.png">]()
+
+Ship the order, and you should immediately see this information in the Mollie Dashboard.
+
+
+## 2. Automatic Shipping
+
+If you have configured the "Automatic Shipping" in the plugin configuration, then all you have to do, is to transition the order to be "shipped".
+Your shipment in Mollie should automatically be created for you.
+
+> Please note, this will also work for transitions through the API or other parts of your Shopware system.
 
 [<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipments_admin.png">]()
 
 
-## 2. Shopware API
+
+## 3. Shopware API
 
 You can also use our simple HTTP API endpoints to trigger either a full or a partial shipment.
 This is a perfect combination if you have automatic processes or other tools that you want to integrate.
@@ -55,3 +82,59 @@ https://my-shop.domain/api/mollie/ship/item?order=(swOrderNumber)&item=(swArticl
 # Ship only 2 items of that article position
 https://my-shop.domain/api/mollie/ship/item?order=(swOrderNumber)&item=(swArticleNumber)&quantity=2
 ```
+
+
+## Tracking Information
+
+The Mollie plugin allows you to send additional tracking information to Mollie.
+
+This includes the postal carrier, a tracking number and an optional tracking URL.
+
+Follow this guide to configure a full tracking of your shipments.
+
+
+### Shopware Shipping Methods
+We start by updating our shipping methods in Shopware.
+Open the Shopware Settings / Shippigns in the administration and edit the details of your existing ones.
+
+Only the name of the entry and the tracking url are important for Mollie.
+
+The name of the shipping method will be used as the "carrier" name in Mollie.
+
+If you also want to provide tracking URLs then simply configure it with Shopware standard.
+
+Here is a template with a carrier URL along with the tracking code of the order, as described by Shopware.
+The tracking code is filled with a variable that Shopware offers.
+If somehow the URL appears to be invalid or not supported by Mollie, then the URL is not sent to Mollie.
+Thus, the worst case should be, that the URL is not sent, but a shipping should always work.
+
+```ruby 
+https://www.the-shipping-carrier-domain..../track?code=%s
+```
+
+[<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipment/tracking-config.png">]()
+
+
+### Provide Tracking Code
+As soon as you have a tracking code for your order, you need to add it to the default fields of Shopware.
+This can be done manually, or maybe through an existing plugin that you might have to automate these things.
+
+[<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipment/add-codes.png">]()
+
+That's it - we just use the default value of Shopware for the tracking code.
+
+
+### Ship through Mollie
+Once the data is existing and prepared, you can simply start a "shipment" with one of the options above.
+
+The displayed screens should already have everything set up correctly for you.
+
+If you have multiple tracking codes, you can simply click on either of them to load their data.
+
+Don't forget, you can always edit the tracking information before sending it, or even completely disable them again.
+
+[<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipment/ship-with-codes.png">]()
+
+Ship the order and you should now immediately see the shipment along with tracking information in the Mollie Dashboard.
+
+[<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipment/mollie-shipments.png">]()
