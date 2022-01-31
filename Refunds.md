@@ -3,6 +3,7 @@
 - [Refunding an order](#refunding-an-order)
   - [1. Administration](#1-administration)
   - [2. Shopware API](#2-shopware-api)
+  - [3. Flow Builder](#3-flow-builder)
 - [Troubleshooting](#troubleshooting)
     - [Refund with Discounts and Promotions](#refund-with-discounts-and-promotions)
     
@@ -86,6 +87,24 @@ https://my-shop.domain/api/mollie/refund/order?number=(swOrderNumber)&amount=(am
 # Partial Refund with custom description
 https://my-shop.domain/api/mollie/refund/order?number=(swOrderNumber)&amount=(amount)&description=(description)
 ```
+
+
+## 3. Flow Builder
+
+The Mollie plugin offers a separate action for the Shopware Flow Builder.
+This helps you to trigger full refunds based on trigger events and conditions within the Shopwar eco-system.
+
+You can read more about the Flow Builder here: [Flow Builder Integration](Flow-Builder)
+
+To create a new refund based on Flow Builder, just use the action "Refund Order (Mollie)".
+This configuration window will tell you everything you need to take care off, such as disabling any additional
+automations that might interfere with this action.
+
+That's it :)
+
+<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/refund/flowbuilder-action.png" width="600px"/>
+
+
 
 
 # Troubleshooting
