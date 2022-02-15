@@ -1,8 +1,19 @@
 If you need any help with anything in the Mollie plugin or want to request a new feature, don't hesitate to contact us.
 We're always happy to help :)
 
+Before reaching out to us, please make sure to see the available pages in this documentation, that might already explain a few things.
+This helps you to immediately get an answer, and us to avoid additional support and keep response times as low as possible for cases where help is important :star:.
 
-#### Germany Customers
+
+- [Troubleshooting](Troubleshooting)
+- [Known Issues](Known-Issues)
+- [Compatibility Issues](Compatibility-Issues)
+
+
+If none above helped you, please don't hesitate to reach out. We're always happy to help :blue_heart:.
+
+
+#### German Customers
 German customers should use: [meinsupport@mollie.com](mailto:meinsupport@mollie.com)
 
 
@@ -32,7 +43,7 @@ Please consider this will use more disk space.
 ### How was our support?
 Please let us know how we did!
 
-We're always trying to give our best and help you as good as possible.
+We're always trying to give our best and help you as good as possible :pray:.
 
 Your honest feedback helps us to improve our services.
 
