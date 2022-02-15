@@ -8,5 +8,9 @@ To avoid that any historical data and references will be broken in your shop, we
 ING Home'pay will of course be removed in any way, but for now, just disable it.
 
 
+### Support Headless
+
+At the moment, a headless support is not working 100%.
+We are already aware of this, and something will come.
 
 

@@ -11,19 +11,10 @@ Let us know, if anything is missing!
 
 
 
-
   
-## Payment Methods
+## 1. Orders
 
-## Payment Method not existing
-The current version of the plugin only installs new payment methods if the plugin is reinstalled.
-We are improving this, but for now you need to reinstall the plugin.
-Please keep in mind, to keep your plugin data when doing this!
-
-
-## Orders
-
-### Order Error Payment Method not enabled
+### 1.1 Order Error Payment Method not enabled
 
 If orders of a certain payment method do not work at all, it could be that the logs show an error like this
 
@@ -38,9 +29,22 @@ the payment method is also enabled there.
 Please note, some payment methods need to be verified if you meet the requirements to be able to use them.
 
 
-### Order is refunded but stays paid
+### 1.2 Order is refunded but stays paid
 
 With one of the recent changes in Mollie, the process of a refund takes a bit.
 So if you start a refund, it's not automatically refunded and thus appears as "paid" in Shopware.
 Once the refund is complete, it will be automatically updated in Shopware using webhook notifications.
 You can open the transaction in the Mollie dashboard to see if a refund is in process.
+
+
+### 1.3 Order Status not updated in Shopware
+If you are wondering why the order or payment status of your order is not updated, then we might need more information from you when supporting you.
+Mollie should usually contact the Shopware shop about updates of a certain order.
+
+Please see your Mollie Dashboard, open your order and verify that a so called "Webhook" was successfully executed. You should see this in the right sidebar in the order details
+in the Mollie Dashboard. If it's not visible, please see the linked transaction in the Mollie Dashboard too.
+
+If it was successful, your order should have been updated in Shopware. In that case please open it in the Administration and see the status history section.
+Verify the dates and times of the transitions. Do they match the webhook? If you place the mouse above a timestamp, does it show a different system that executed a wrong transition?
+Is another third party plugin or a custom made plugin involved?
+
