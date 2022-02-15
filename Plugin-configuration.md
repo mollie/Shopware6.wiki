@@ -16,7 +16,7 @@ communication from and to Mollie works correctly.
 |---------------|---------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | LIVE Key      | -       | This is the API key that is used when in production mode (testing mode disabled). You need this is you are in production mode, and also if you want to test Apple Pay Direct. You can use separate keys for each sales channel if you'd like to.                    |
 | TEST Key      | -       | This is the API key that is used when testing mode is enabled. You need this if you are in testing mode.                                                                                                                                                            |
-| Test Mode     | NO      | This enables or disables the testing mode. If enabled, all payments will show (Mollie Test Mode) in your shop and will be done with the Mollie sandbox/testing environment. If disabled (default) your plugin is in production mode and real payments will be done. |
+| Test Mode     | ON      | This enables or disables the testing mode. If enabled, all payments will show (Mollie Test Mode) in your shop and will be done with the Mollie sandbox/testing environment. If disabled (default) your plugin is in production mode and real payments will be done. |
 
 You can also test your API keys with the provided button.
 
