@@ -1,14 +1,5 @@
 Here you can find a list of different problems along with possible solutions.
-Let us know, if anything is missing!
-
-
-- [Payment Methods](#payment-methods)
-  - [Payment Method not existing](#payment-method-not-existing)
-- [Orders](#Orders)
-    - [Order Error Payment Method not enabled](#order-error-payment-method-not-enabled)
-    - [Order is refunded but stays paid](#order-is-refunded-but-stays-paid)
-
-
+Let us know if anything is missing!
 
 
   
@@ -48,3 +39,10 @@ If it was successful, your order should have been updated in Shopware. In that c
 Verify the dates and times of the transitions. Do they match the webhook? If you place the mouse above a timestamp, does it show a different system that executed a wrong transition?
 Is another third party plugin or a custom made plugin involved?
 
+
+### 1.4 Why is there a status "open" in the order transition?
+Shopware does not always allow every single transition.
+So it's not possible to transition something from "Done" to "In Progress". This does only with by doing a transition to "open" in between.
+In order to allow you a smooth configuration of your target states, the Mollie plugin handles those "helping transitions" autoamtically for you
+so that you don't have to do anything.
+The only misleading downside is, that its "open" before the expected "status" in those scenarios.
