@@ -167,7 +167,8 @@ You can see the status of the refund (pending, refunded, ...), the description a
 
 The composition gives you detailed information about what has been refunded with that entry.
 
-<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/refund/refund-composition.png" width="600px"/>
+<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/refund/refund-composition.png"/>
+
 
 
 > Please keep in mind, not all types of refunds show you a composition.
