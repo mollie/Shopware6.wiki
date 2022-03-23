@@ -233,7 +233,7 @@ The focus color can be reset by either resetting the whole form, or a single lin
 #### Rounding Checks
 With all the combinations, it can just happen that rounding errors occur.
 This could however mean, that the refund amount is e.g. off by 1 cent. And you probably don't want to forget a single cent right?
-If the difference to the remaining amount is 5 Cent, then a "fix" button will be visible.
+If the difference to the remaining amount is 5 cent, then a "fix" button will be visible.
 This one tells you that there is a slight difference, and allows you to easily adjust the amount.
 
 
@@ -251,7 +251,7 @@ This means that the credentials and tokens for the Shopware API are required to 
 
 We differ between 2 types of APIs in our plugin.
 The `operational` API endpoints are meant to work in an easy and logical way.
-This means that you can simply provide things, a 3rd party system know, like the order number, amount and more.
+This means that you can simply provide parameters that 3rd party systems usually know, like the order number, amount and more.
 The `technical` API endpoints however require the knowledge of internal Shopware IDs and information.
 These are also used in our Shopware Administration modules.
 
