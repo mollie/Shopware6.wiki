@@ -209,6 +209,7 @@ The default implementation is working like the Shopware one, and increases the v
 If you are a plugin or partner who is in charge of handling the stock for the shop, then Mollie offers you an easy
 to use `StockManagementInterface`.
 You can simply decorate the original Mollie stock manager, and replace it with your custom logic.
+The interface is designed to give you everything you need to identify the item and create your own behaviour and conditions for a stock update.
 
 Mollie will call the stock manager only as final step if the refund process worked without an error.
 
