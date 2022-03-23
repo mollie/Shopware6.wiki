@@ -333,7 +333,8 @@ The JSON above is the full representation.
 Please keep in mind there are different options you have.
 
 If you skip the amount and the items, then a full refund will be created for the order.
-IF you provide an amount, but no items, then a refund based only on a custom amount will be done without any items.
+
+If you provide an amount, but no items, then a refund based only on a custom amount will be done without any items.
 
 
 
