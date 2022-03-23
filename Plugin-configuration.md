@@ -36,14 +36,26 @@ This will make sure that all payment methods are correctly installed in your sys
 In most cases, you do not need this button, because it should all work out of the box.
 
 
+
+### Refund Manager
+
+| Configuration                     | Default | Description                                                                                                                                               |
+|-----------------------------------|---------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Automatically include Stock-Reset | YES     | If enabled, the quantity for the stock-reset is automatically filled in as soon as you enter something in the "quantity to refund" field.                 |
+| Verify Refunds                    | YES     | If enabled, a verification checkbox needs to be confirmed before you can start the refund. We recommend this to avoid accidental refunds or stock resets. |
+| Show Instructions                 | YES     | Shows the instructions in the Refund Manager. You can turn these off, once you are familiar with all the features.                                        |
+
+
+
 ### Additional Settings
 
-| Configuration                 | Default | Description                                                                                                                                                                                                                     |
-|-------------------------------|---------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Debug Mode                    | OFF     | Whenever you run into some issue and need to provide more data to Mollie's support, the debug mode can help you gather that data. When enabled, every important step in the Mollie process is being logged in the Shopware log. |
-| Automatic Shipping            | ON      | If enabled, the plugin will automatically trigger a shipment at Mollie when the delivery status transitions to 'shipped'.                                                                                                       |
-| Bank Transfer Due Date (Days) | -       | Here you can provide your custom due date in days for bank transfers. This due date is sent to Mollie. Mollie will automatically expire a bank transfer payment after the configured amount of days has passed.                 |
-| Order Lifetime Days           | -       | Here you can provide your custom order lifetime in days orders. This due date is sent to Mollie. Mollie will automatically expire an order created at Mollie after the configured amount of days has passed.                    |
+| Configuration                  | Default | Description                                                                                                                                                                                                                    |
+|--------------------------------|---------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Debug Mode                     | OFF     | Whenever you run into some issue and need to provide more data to Mollie's support, the debug mode can help you gather that data. When enabled, every important step in the Mollie process is being logged in the Shopware log. |
+| Automatic Shipping             | ON      | If enabled, the plugin will automatically trigger a shipment at Mollie when the delivery status transitions to 'shipped'.                                                                                                      |
+| Bank Transfer Due Date (Days)  | -       | Here you can provide your custom due date in days for bank transfers. This due date is sent to Mollie. Mollie will automatically expire a bank transfer payment after the configured amount of days has passed.                |
+| Order Lifetime Days            | -       | Here you can provide your custom order lifetime in days orders. This due date is sent to Mollie. Mollie will automatically expire an order created at Mollie after the configured amount of days has passed.                   |
+| Apple Pay Display Restrictions | -       | Hide the Apple Pay Direct buttons on different pages in your shop. All without coding, just with a simple configuration.                                                                                                       |
 
 
 

@@ -11,6 +11,7 @@
     - [Domain Verification File](#domain-verification-file)
     - [Shipping Method](#shipping-method)
     - [Currencies](#currencies)
+    - [Display Restrictions](#display-restrictions)
     - [Risk Management](#risk-management)
     - [Error Flow](#error-flow)
 - [Testing Apple Pay](#testing-apple-pay)
@@ -84,6 +85,16 @@ So you can just stick with the default behaviour of Shopware when configuring yo
 The Apple Pay sheet will automatically show the currency of your current shop.
 It's an ease to have international shops and different currencies running with Apple Pay.
 
+
+#### Display Restrictions
+The Apple Pay button is automatically added in different places in your Shopware shop.
+It's of course possible to use the default Twig behaviour as a developer to adjust or even remove the buttons.
+But what if you are not a developer?
+
+The plugin configuration allows you to restrict Apple Pay from being displayed in any of the integrated places.
+
+Just add a new restriction, save and clear your caches.
+The Apple Pay button is now removed from the places you have selected.
 
 #### Risk Management
 The Apple Pay Direct integration builds a traditional "Cart" in the Shopware system.

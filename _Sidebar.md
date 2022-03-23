@@ -1,4 +1,7 @@
-[<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/ext/logo.png">]()
+<p align="center">
+  <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/home-logo.png" />
+</p>
+
 
 Mollie Plugin
 =====================
@@ -51,7 +54,8 @@ Mollie Plugin
 ## Developer Guide
 - [Webhooks locally](Dev-Webhooks)
 - [Apple Pay Development](Dev-Apple-Pay)
-
+- [Events](Dev-Events)
+- 
 ## Help
 - [Troubleshooting](Troubleshooting)
 - [Support](Support)
