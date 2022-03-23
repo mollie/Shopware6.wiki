@@ -175,8 +175,10 @@ The composition gives you detailed information about what has been refunded with
 > If you have created refunds without item information, like an amount-only refund, then
 > no information about the items are available.
 
-Pending refunds take about 2 hours until Mollie accepts them and continues with processing it.
-Until that, you can still cancel your refund.
+
+If you want to cancel a pending refund, just use the button for it inside the context menu of the item.
+
+<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/refund/refund-cancel.png"/>
 
 
 
