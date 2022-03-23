@@ -25,14 +25,14 @@
 
 ## Overview
 
-Refunds in Shopware 6 may be done through administration per order. Just open an order that payment status is paid or
-partial refunded.
+Mollie has different options to handle refunds.
+You can use the Administration, the Mollie Dashboard, Flow Builder Events or the Shopware API.
 
-Adding a refund (full or partial) takes up to 2 hours at Mollie. 
+This page explains all available options.
 
-In this time you may cancel the refund if you want. 
-After that time has passed however, a webhook will be fired which automatically updates the orders in Shopware accordingly.
-
+Please keep in mind, when starting a refund in Mollie, it takes about 2 hours before its confirmed.
+Until that, you can still cancel the pending refund.
+The order itself is still "paid" in that period.
 
 
 ## 1. Refund Manager
