@@ -167,6 +167,9 @@ You can see the status of the refund (pending, refunded, ...), the description a
 
 The composition gives you detailed information about what has been refunded with that entry.
 
+<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/refund/refund-composition.png" width="600px"/>
+
+
 > Please keep in mind, not all types of refunds show you a composition.
 > If you have created refunds without item information, like an amount-only refund, then
 > no information about the items are available.
@@ -174,8 +177,6 @@ The composition gives you detailed information about what has been refunded with
 Pending refunds take about 2 hours until Mollie accepts them and continues with processing it.
 Until that, you can still cancel your refund.
 
-
-<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/refund/partial_refunds_modal_pending_refunds.png" width="600px"/>
 
 
 ### Flow Builder Support
