@@ -65,7 +65,8 @@ This will open a modal with the full Refund Manager.
 <hr />
 
 The Refund Manager consists of 3 areas.
-It shows you all line items and deliveries of your cart inside our "Edit Matrix" that can be used to prepare a refund.
+
+It shows you all line items and deliveries of your cart inside our "Editing Matrix" that can be used to prepare a refund.
 The center area contains all kinds of instructions along with the actual working area to start and finish a refund.
 In the bottom you see a list of all existing refunds. These refunds will be fetched directly from the Mollie Dashboard.
 This means that it does not only show refunds made inside Shopware, but also refunds that have been created in the Mollie Dashboard.
