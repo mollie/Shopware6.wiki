@@ -57,7 +57,7 @@ which can be used, but is not the only way for the refund process.
 
 The Refund Manager can be found in the `Mollie Actions` context button within the order in the Shopware Administration.
 
-<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/refund/refund-manager-open.png" width="600px"/>
+<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/refund/refund-manager-open.png" width="800px"/>
 
 
 This will open a modal with the full Refund Manager.
