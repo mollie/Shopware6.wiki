@@ -183,11 +183,11 @@ If you want to cancel a pending refund, just use the button for it inside the co
 
 
 ### Flow Builder Support
-The refund process, if processed by Mollie, takes around 2 hours. Until that, the refund is still "pending".
+The refund process, if processed by Mollie, takes around 2 hours. Until then, the refund is still "pending".
 This means the only way to know that a refund is correctly done, is to hook into the webhooks that tell Shopware
 that the status is either "refunded" or "partially refunded".
 
-Flow Builder allows you to use triggers for these payment status entries.
+Flow Builder allows you to use triggers for these Webhook payment status updates.
 
 If you however want to immediately trigger something as soon as the refund has been started, then there's another
 Flow Builder trigger available which has the name "Mollie > Refund > Started".
