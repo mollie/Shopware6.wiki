@@ -55,7 +55,7 @@ Mollie Plugin
 - [Webhooks locally](Dev-Webhooks)
 - [Apple Pay Development](Dev-Apple-Pay)
 - [Events](Dev-Events)
-- 
+
 ## Help
 - [Troubleshooting](Troubleshooting)
 - [Support](Support)
