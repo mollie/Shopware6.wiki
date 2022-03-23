@@ -71,11 +71,11 @@ The center area contains all kinds of instructions along with the actual working
 In the bottom you see a list of all existing refunds. These refunds will be fetched directly from the Mollie Dashboard.
 This means that it does not only show refunds made inside Shopware, but also refunds that have been created in the Mollie Dashboard.
 
+Let's start with a few refunds.
+
+
 
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/refund/refund-manager-areas.png"/>
-
-
-Let's start with a few refunds.
 
 
 <hr />
@@ -103,7 +103,7 @@ After your refund has been created, it will be displayed as PENDING in the list 
 If you only want to refund a custom amount, then simply enter any valid amount in the corresponding field.
 You can also add a description for your refund.
 
-Once ready and verifies, simply click on the refund button to start your custom refund.
+Once ready and verified, simply click on the refund button to start your custom refund.
 
 
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/refund/refund-partial.png"/>
@@ -127,6 +127,7 @@ This quantity is always the suggestion, so you can indeed adjust it to your need
 E.g. if your customer sends back 2 pieces of your product, but only 1 can be sold again, then just refund 2 pieces, and only use 1 piece for the stock reset.
 
 
+
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/refund/refund-items.png"/>
 
 
@@ -141,9 +142,11 @@ This will lead to a final sum, that should match the expected amount to be refun
 
 But what if you only want to refund a subset of the products that have been affected by a promotion?
 In this case, you always need to think about what should be done.
-The complexity and endless possibilities of promotions and rules in Shopware, does not allow us to "rebuild" why a product has been discounted.
+
+The complexity and endless possibilities of promotions and rules in Shopware does not allow us to "rebuild" why a product has been discounted.
 But also besides this, what would you refund if you have something like "Buy 2 get 1 for free", and the customer returns 1 item? Would
 you refund the full price? A discounted one? Nothing? That answer differs from merchant to merchant.
+
 What the plugin can offer you is, that we read the composition of the promotion line item. This contains all products that have been discounted
 along with their quantity and price. That result has been added to the "Deduct Promotion" checkbox feature.
 Every product that has been discounted with a promotion, gives you the option to deduct the promotion value of that item directly within that line.
