@@ -192,6 +192,9 @@ Flow Builder allows you to use triggers for these Webhook payment status updates
 If you however want to immediately trigger something as soon as the refund has been started, then there's another
 Flow Builder trigger available which has the name "Mollie > Refund > Started".
 
+This will be immediately fired when the Refund Manager refund has been called.
+This will also be called from the API or from the Flow Builder "Refund Action".
+
 
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/refund/flowbuilder-refund-started.png" width="600px"/>
 
