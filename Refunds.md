@@ -31,7 +31,7 @@ You can use the Administration, the Mollie Dashboard, Flow Builder Events or the
 This page explains all available options.
 
 Please keep in mind, when starting a refund in Mollie, it takes about 2 hours before its confirmed.
-Until that, you can still cancel the pending refund.
+Until then, you can still cancel a pending refund.
 The order itself is still "paid" in that period.
 
 
