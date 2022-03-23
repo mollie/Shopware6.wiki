@@ -74,9 +74,11 @@ This means that it does not only show refunds made inside Shopware, but also ref
 
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/refund/refund-manager-areas.png"/>
 
+
 Let's start with a few refunds.
 
 
+<hr />
 
 ### Starting Refunds
 
