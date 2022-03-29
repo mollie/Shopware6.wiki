@@ -303,6 +303,91 @@ Use this JSON request body.
 }
 ```
 
+This is a sample response with prepared data from the Refund Manager
+
+```ruby 
+{
+  "totals": {
+    "remaining": 25,
+    "voucherAmount": 0,
+    "pendingRefunds": 19.99,
+    "refunded": 0
+  },
+  "cart": [
+    {
+      "refunded": 1,
+      "shopware": {
+        "id": "xxx",
+        "label": "T-Shirt",
+        "unitPrice": 19.99,
+        "quantity": 1,
+        "totalPrice": 19.99,
+        "discountedPrice": 19.99,
+        "productNumber": "SWDEMO10007.1",
+        "promotion": {
+          "discount": 0,
+          "quantity": 0
+        },
+        "isPromotion": false,
+        "isDelivery": false
+      }
+    },
+    {
+      "refunded": 0,
+      "shopware": {
+        "id": "xxx",
+        "label": "Express",
+        "unitPrice": 0,
+        "quantity": 1,
+        "totalPrice": 0,
+        "discountedPrice": 0,
+        "productNumber": "SHIPPING",
+        "promotion": {
+          "discount": 0,
+          "quantity": 0
+        },
+        "isPromotion": false,
+        "isDelivery": true
+      }
+    }
+  ],
+  "refunds": [
+    {
+      "id": "re_xxx",
+      "orderId": "ord_xxx",
+      "paymentId": "tr_xxx",
+      "amount": {
+        "value": "19.99",
+        "currency": "EUR"
+      },
+      "settlementAmount": {
+        "value": "-19.99",
+        "currency": "EUR"
+      },
+      "description": "Refunded through Shopware. Order number: 10031",
+      "createdAt": "2022-03-29T08:03:57+00:00",
+      "status": "pending",
+      "isFailed": false,
+      "isPending": true,
+      "isProcessing": false,
+      "isQueued": false,
+      "isTransferred": false,
+      "metadata": {
+        "type": "full",
+        "composition": [
+          {
+            "swLineId": "xxx",
+            "mollieLineId": "odl_1.xxx",
+            "swReference": "SWDEMO10007.1",
+            "quantity": 1,
+            "amount": 19.99
+          }
+        ]
+      }
+    }
+  ]
+}
+```
 
 #### Start Refund (Refund Manager)
 If you want to use the refund manager as service, and start to refund quantities, or even reset the stock,
