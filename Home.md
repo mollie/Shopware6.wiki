@@ -37,7 +37,6 @@ Here we will guide you through the need to knows about the plugin for Shopware 6
 - [Paysafecard](Paysafecard)
 - [Przelewy24](Przelewy24)
 - [SEPA Bank Transfer](SEPA-Bank-Transfer)
-- [SEPA Direct Debit](SEPA-Direct-Debit)
 - [SOFORT](SOFORT)
 - [Voucher](Voucher) 
 
