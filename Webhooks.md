@@ -12,9 +12,11 @@ And that is done by the Mollie plugin.
 ### Configuration
 In most cases it's not necessary to configure anything to receive notifications.
 
-However, if you are in a testing or staging environment, please make sure this URL is publicly available:
+However, if you are in a testing or staging environment, please make sure these URLs are publicly available:
 
 > "http(s)://{{your-domain}}/mollie/webhook"
+> 
+> "http(s)://{{your-domain}}/mollie/subscription/{subscriptionId}/renew"
   
 
 ### What IPs will the webhook requests be originating from?

@@ -37,18 +37,23 @@ Here we will guide you through the need to knows about the plugin for Shopware 6
 - [Paysafecard](Paysafecard)
 - [Przelewy24](Przelewy24)
 - [SEPA Bank Transfer](SEPA-Bank-Transfer)
+- [SEPA Direct Debit](SEPA-Direct-Debit)
 - [SOFORT](SOFORT)
-- [Voucher](Voucher) 
+- [Voucher](Voucher)
+- [in3](IN3)
+
 
 ## Mixed
 
 - [Commands](Commands)
 - [Shipments](Shipments)
 - [Refunds](Refunds)
+- [Subscriptions](Subscription)
 - [Order State Automation](Order-state-automation)
 - [Maintenance Mode](Maintenance)
 - [Headless Setup](Headless-setup-in-Shopware-6)
 - [Flow Builder](Flow-Builder)
+
 
 ## Developer Guide
 Using payment plugins when developing your shop is not always the easiest part.
@@ -61,6 +66,7 @@ https://github.com/mollie/Shopware6/blob/master/CONTRIBUTING.md
 
 
 - [Webhooks locally](Dev-Webhooks)
+- [Subscription Development](Dev-Subscriptions)
 - [Apple Pay Development](Dev-Apple-Pay)
 - [Events](Dev-Events)
 
