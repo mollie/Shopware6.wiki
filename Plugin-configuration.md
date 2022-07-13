@@ -3,9 +3,11 @@ Here is a description about every single configuration option.
 
 
 - [API](#API)
-- [Modes](#Modes)
-- [Components](#Components)
+- [Payments](#Payments)
+- [Refund Manager](#Refund-Manager)
+- [Additional Settings](#Additional-Settings)
 - [Order State Automation](#Order-State-Automation)
+- [Subscriptions](#subscriptions)
 
 
 ### API
