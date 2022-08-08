@@ -21,5 +21,6 @@ After a successful payment, the user will be redirected back to your Shopware sh
 
 ## What to consider?
 
-There's nothing to consider when using this payment method. It should just work!
+in3 requires a minimum cart amount of 100,00 EUR and works up to 5000,00 EUR.
 
+It also requires a billing address from the Netherlands.
