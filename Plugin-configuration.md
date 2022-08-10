@@ -29,7 +29,7 @@ You can also test your API keys with the provided button.
 |-----------------------------------------------------|---------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Enable Credit Card Components                       | ON      | Here you can enable Mollie's credit card components, which enables a form in the checkout where a customer can fill out it's credit card details right in the checkout process. Read more about the credit card components here: https://docs.mollie.com/guides/mollie-components/overview      |
 | Enable Apple Pay Direct                             | OFF     | If Apple Pay is active in your shop, you can also enable this integration to show Apple Pay buttons directly within your shop for a smooth checkout experience.                                                                                                                                 |
-| Use Shopware standard behaviour for failed payments | OFF     | If enabled, the default Shopware behaviour is done on failed payments. If disabled, Mollie will guide the user to the Mollie payment page for an easy selection of another payment method to retry the payment.                                                                                 |
+| Use Shopware standard behaviour for failed payments | ON      | If enabled, the default Shopware behaviour is done on failed payments. If disabled, Mollie will guide the user to the Mollie payment page for an easy selection of another payment method to retry the payment.                                                                                 |
 | Create Customers at Mollie                          | ON      | If enabled, the plugin will automatically create customers in your Mollie Dashboard and link the orders and transactions to these customers.                                                                                                                                                    |
 | Use Mollie Payment Method Limits                    | OFF     | If enabled, the plugin will automatically hide payment methods that are not available for the current cart total amount. Please see this page for about the limits of Mollie: https://help.mollie.com/hc/en-us/articles/115000667365-What-is-the-minimum-and-maximum-amount-per-payment-method- |
 
@@ -41,11 +41,12 @@ In most cases, you do not need this button, because it should all work out of th
 
 ### Refund Manager
 
-| Configuration                     | Default | Description                                                                                                                                               |
-|-----------------------------------|---------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Automatically include Stock-Reset | YES     | If enabled, the quantity for the stock-reset is automatically filled in as soon as you enter something in the "quantity to refund" field.                 |
-| Verify Refunds                    | YES     | If enabled, a verification checkbox needs to be confirmed before you can start the refund. We recommend this to avoid accidental refunds or stock resets. |
-| Show Instructions                 | YES     | Shows the instructions in the Refund Manager. You can turn these off, once you are familiar with all the features.                                        |
+| Configuration                     | Default | Description                                                                                                                                                      |
+|-----------------------------------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Enable Refund Manager             | YES     | Enable or disable the Refund Manager in the Administration. Disable to avoid employees using it, if an external system is responsible for your refund processes. |
+| Automatically include Stock-Reset | YES     | If enabled, the quantity for the stock-reset is automatically filled in as soon as you enter something in the "quantity to refund" field.                        |
+| Verify Refunds                    | YES     | If enabled, a verification checkbox needs to be confirmed before you can start the refund. We recommend this to avoid accidental refunds or stock resets.        |
+| Show Instructions                 | YES     | Shows the instructions in the Refund Manager. You can turn these off, once you are familiar with all the features.                                               |
 
 
 
