@@ -52,6 +52,7 @@ Mollie Plugin
 - [Maintenance Mode](Maintenance)
 - [Headless Setup](Headless-setup-in-Shopware-6)
 - [Flow Builder](Flow-Builder)
+- [Connecting ERP/Order Management Software](ERP-Order-Management)
 
 ## Developer Guide
 - [Webhooks locally](Dev-Webhooks)
