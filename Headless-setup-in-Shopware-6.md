@@ -86,11 +86,13 @@ Once started, you can access your Swagger project with `http://localhost:8080`.
 
 After opening the page, you will find all kinds of routes from Shopware as well as from the Mollie plugin that you might need for your headless payment workflows.
 
-Instructions on how enter API Keys, credentials and more can be found directly on that page in the description section!
+Instructions on how to enter API Keys, credentials and more can be found directly on that page in the description section!
 
 If you want to read more about how easy it is to start the Swagger project, please take a look at this page: https://github.com/mollie/Shopware6/blob/master/CONTRIBUTING.md
 
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/headless/swagger.png" width="800px"/>
+
+
 
 
 > Are we missing some important steps for you? Drop us a line and we'll be happy to add it here!
