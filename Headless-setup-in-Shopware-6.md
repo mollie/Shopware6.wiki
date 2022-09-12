@@ -1,5 +1,5 @@
 - [Overview](#overview)
-    * [What URLs are necessary?](#what-urls-are-necessary)
+  * [What URLs are necessary?](#what-urls-are-necessary)
 - [Automatic Route Detection](#automatic-route-detection)
 - [Setup Headless / Shopware PWA](#setup-headless--shopware-pwa)
 - [Developing for Headless](#developing-for-headless)
@@ -58,7 +58,7 @@ Webhooks from Mollie are then also sent to the API routes (/api/mollie/webhook) 
 
 Let's be honest, there's nothing you really have to do, besides making sure API routes are reachable.
 
-If you want to use the Shopware PWA, then you need a Storefront Saleschannel.
+If you want to use the Shopware PWA, then you need a Storefront Sales Channel.
 But that is already the scope of the installation guide of the PWA.
 
 > If you want to use components such as credit-card-input and iDEAL dropdowns, then this is not part of the Mollie Plugin itself.
@@ -71,7 +71,22 @@ If you want to set up a custom headless option, you basically only need our easy
 We tried our best to give you an amazing experience when developing a headless shop.
 Therefore we have integrated a full Swagger playground that also includes a separate document for our "Headless API".
 
-Once opened, you will find all kinds of routes from Shopware as well as from the Mollie plugin that you might need for your headless payment workflows.
+Swagger allows you to interactively browse and use the API within a web application (in your browser).
+We have integrated an easy to use Docker setup for Swagger.
+You can find the project directly in the repository (https://github.com/mollie/Shopware6/tree/master/tests/Swagger).
+
+Make sure Docker is started on your system, and then just use the following command of the makefile:
+
+```bash 
+make run 
+```
+
+Once started, you can access your Swagger project with `http://localhost:8080`.
+
+
+After opening the page, you will find all kinds of routes from Shopware as well as from the Mollie plugin that you might need for your headless payment workflows.
+
+Instructions on how enter API Keys, credentials and more can be found directly on that page in the description section!
 
 If you want to read more about how easy it is to start the Swagger project, please take a look at this page: https://github.com/mollie/Shopware6/blob/master/CONTRIBUTING.md
 
