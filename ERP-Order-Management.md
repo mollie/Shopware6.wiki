@@ -43,7 +43,7 @@ They are displayed in the Administration but can also be accessed through the AP
 },
 ```
 
-### Credit Card Data (coming soon)
+### Credit Card Data (since v3.0.0)
 Credit Card payments have additional information about the used credit card.
 The data is already anonymized and does not contain critical data.
 
