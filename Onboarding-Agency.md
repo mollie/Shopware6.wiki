@@ -34,8 +34,8 @@ First, please start with the installation of the plugin.
 There are different ways to do this.
 The most convenient ones for you would be the installation from the list of official release or as a composer package.
 
-* [Stable Releases](Installation-Github.md)
-* [Composer Installation](Installation-Composer.md)
+* [Stable Releases](Installation-Github)
+* [Composer Installation](Installation-Composer)
 
 
 ### 3. Configure API Keys
@@ -68,7 +68,7 @@ This means Mollie needs to be able to communicate with your Shopware 6 shop.
 There is not a lot that you need to do, if you are already live.
 If you are still in a staging environment with your shop, you might need to allow Mollie to access it.
 
-Please read more here: [Required Webhooks](Webhooks.md)
+Please read more here: [Required Webhooks](Webhooks)
 
 If you are developing locally, please see our advanced setup below to learn how to easily receive webhooks on your local machine.
 
@@ -77,19 +77,19 @@ If you are developing locally, please see our advanced setup below to learn how 
 
 #### 1. Receive Webhooks locally
 
-If you want to receive Mollie webhooks locally on your developer machine, please read our separate guide on this:  [Local Webhooks](Dev-Webhooks.md)
+If you want to receive Mollie webhooks locally on your developer machine, please read our separate guide on this:  [Local Webhooks](Dev-Webhooks)
 
 
 #### 2. Apple Pay Direct locally
 
 If you develop Apple Pay Direct features for your customer, you can fully test this on your local machine.
-Please read our separate guide on this:  [Apple Pay Direct Development](Dev-Apple-Pay.md)
+Please read our separate guide on this:  [Apple Pay Direct Development](Dev-Apple-Pay)
 
 
 #### 3. Subscriptions locally
 
 If you develop subscription features for your customer, you can fully test this on your local machine.
-Please read our separate guide on this:  [Subscription Development](Dev-Subscriptions.md)
+Please read our separate guide on this:  [Subscription Development](Dev-Subscriptions)
 
 #### 4. Use Dev-Fixtures
 
@@ -135,7 +135,7 @@ This means Mollie needs to be able to communicate with your Shopware 6 shop.
 There is not a lot that you need to do, if you are already live.
 If you are still in a staging environment with your shop, you might need to allow Mollie to access it.
 
-Please read more here: [Required Webhooks](Webhooks.md)
+Please read more here: [Required Webhooks](Webhooks)
 
 Congratulations, you are ready to go!
 

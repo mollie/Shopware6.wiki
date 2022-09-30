@@ -27,8 +27,8 @@ There are different ways to do this.
 The most convenient ones for you would be the installation directly from the Shopware Store,
 or a plain download of one of the stable releases, that you can simply upload to your Administration.
 
-* [Shopware Store](Installation-Store.md)
-* [Stable Releases](Installation-Github.md)
+* [Shopware Store](Installation-Store)
+* [Stable Releases](Installation-Github)
 
 ### 3. Configure API Keys
 
@@ -60,7 +60,7 @@ This means Mollie needs to be able to communicate with your Shopware 6 shop.
 There is not a lot that you need to do, if you are already live.
 If you are still in a staging environment with your shop, you might need to allow Mollie to access it.
 
-Please read more here: [Required Webhooks](Webhooks.md)
+Please read more here: [Required Webhooks](Webhooks)
 
 Congratulations, you are ready to go!
 
