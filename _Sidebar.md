@@ -11,9 +11,9 @@ Mollie Plugin
 
 ## Onboarding
 
-- [Merchant Setup](Merchant)
-- [Agency Setup](Agency)
-- [Contribution](Agency)
+- [Merchant Setup](Onboarding-Merchant.md)
+- [Agency Setup](Onboarding-Agency.md)
+- [Contribution](Onboarding-Contribute.md)
 
 ## Installation
 
