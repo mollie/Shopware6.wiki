@@ -8,6 +8,13 @@ Mollie Plugin
 
 [**HOME**](Home)
 
+
+## Onboarding
+
+- [Merchant Setup](Merchant)
+- [Agency Setup](Agency)
+- [Contribution](Agency)
+
 ## Installation
 
 - [Installation](Installation)
