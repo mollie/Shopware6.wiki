@@ -116,32 +116,3 @@ php bin/console fixture:load:group mollie-setup
 # Installs demo data such as categories, products and users
 php bin/console fixture:load:group mollie-demodata
 ```
-
-In Shopware 6, you have to activate payment methods, and also assign them to your Sales Channels.
-Once you do this, you should be able to see your Mollie Payment methods in your shop.
-
-### 5. Start Testing
-
-Mollie provides a simple Sandbox mode to start testing.
-Open the plugin configuration and enable the "Test Mode" for your Sales Channel.
-
-If you now start a payment in your shop, you should already see the sandbox page, where you can easily decide what should happen in your test scenario.
-
-### 6. Receiving Status Updates from Mollie
-
-Mollie notifies your shop about payment status updates.
-This means Mollie needs to be able to communicate with your Shopware 6 shop.
-
-There is not a lot that you need to do, if you are already live.
-If you are still in a staging environment with your shop, you might need to allow Mollie to access it.
-
-Please read more here: [Required Webhooks](Webhooks)
-
-Congratulations, you are ready to go!
-
-Please see our advanced section on [Plugin Configuration](Plugin-configuration) to get more out of the plugin and adjust it to fit your business.
-
-Thank you for being a part of Mollie!
-
-
-
