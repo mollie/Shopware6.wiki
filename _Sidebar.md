@@ -14,6 +14,7 @@ Mollie Plugin
 - [Merchant Setup](Onboarding-Merchant)
 - [Agency Setup](Onboarding-Agency)
 - [Contribution](Onboarding-Contribute)
+- [Local Playground](Onboarding-Playground)
 
 ## Installation
 

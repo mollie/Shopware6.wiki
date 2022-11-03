@@ -13,6 +13,7 @@ Here we will guide you through the need to knows about the plugin for Shopware 6
 - [Merchant Setup](Onboarding-Merchant)
 - [Agency Setup](Onboarding-Agency)
 - [Contribution](Onboarding-Contribute)
+- [Local Playground](Onboarding-Playground)
 
 ## Installation
 
