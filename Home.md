@@ -16,7 +16,9 @@ Here we will guide you through the need to knows about the plugin for Shopware 6
 
 ## Installation
 
-- [Installation](Installation)
+- [Shopware Store](Installation-Store)
+- [Github Releases](Installation-Github)
+- [Composer](Installation-Composer)
 
 ## Configuration
 

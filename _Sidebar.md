@@ -17,7 +17,9 @@ Mollie Plugin
 
 ## Installation
 
-- [Installation](Installation)
+- [Shopware Store](Installation-Store)
+- [Github Releases](Installation-Github)
+- [Composer](Installation-Composer)
 
 
 ## Configuration
