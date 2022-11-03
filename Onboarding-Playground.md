@@ -44,9 +44,10 @@ Mollie doesn't allow that payments are made from "http://localhost". So instead 
 to use a different domain.
 This only needs to be done once!
 
-Let's just create an entry, so that our computer thinks, **http://testing.mollie.shop** is found on our local system.
+Let's just create an entry, so that our computer thinks, **http://testing.mollie.shop** is existing on our local system.
+Or in other words, whenever you open that web URL, it will just open your local computer and see if a web application is found.
 
-Open your terminal and just enter this command. It will open your file explorer with the directory **/etc**.
+Open your **terminal** and just enter this command. It will open your file explorer with the directory **/etc**.
 
 ```bash 
 open /etc
@@ -63,7 +64,7 @@ Now add this line to the bottom and save the file
 
 Copy and replace the file from the Desktop to the original directory.
 
-That's it. From now on you can use **http://testing.mollie.shop** which searches for a web application on your local system.
+That's it. From now on you can use **http://testing.mollie.shop**, which just looks for a web application on your local system.
 
 ### 4. Start Shopware
 
@@ -72,6 +73,8 @@ Now that Docker is started, and our domain is recognized, we can finally start S
 Please open your **Terminal** and enter the following commands.
 Also keep in mind, you can use any Shopware version after the ":".
 The available dockware images can be found at: https://dockware.io/images
+
+The first time, the image is downloaded, which might take a bit, but then its usually started in 5 seconds.
 
 ```bash 
 docker run --rm --name shopware -p 80:80 -p 443:443 -p 3306:3306 -d dockware/dev:6.4.16.1
@@ -136,16 +139,11 @@ If you now start a payment in your shop, you should already see the sandbox page
 Mollie notifies your shop about payment status updates.
 This means Mollie needs to be able to communicate with your Shopware 6 shop.
 
-There is not a lot that you need to do, if you are already live.
-If you are still in a staging environment with your shop, you might need to allow Mollie to access it.
+While not all processes need webhooks, some do need them (Shipping orders and more.).
 
-Please read more here: [Required Webhooks](Webhooks)
+If you want to use webhooks locally, please read this: [Using Webhooks locally](Dev-Webhooks.md)
 
-Congratulations, you are ready to go!
 
-Please see our advanced section on [Plugin Configuration](Plugin-configuration) to get more out of the plugin and adjust it to fit your business.
-
-Thank you for being a part of Mollie!
 
 #### Access Database
 
