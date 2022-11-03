@@ -9,7 +9,7 @@ Mollie Plugin
 [**HOME**](Home)
 
 
-## Onboarding
+## Start Here
 
 - [Merchant Setup](Onboarding-Merchant)
 - [Agency Setup](Onboarding-Agency)
