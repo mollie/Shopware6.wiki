@@ -60,6 +60,8 @@ Open the plugin configuration and enable the "Test Mode" for your Sales Channel.
 
 If you now start a payment in your shop, you should already see the sandbox page, where you can easily decide what should happen in your test scenario.
 
+> If you run your tests on a local system. Please note that "localhost" is not supported by Mollie. Please create a custom domain e.g. with your local /etc/hosts file, also add it to the domains of your Shopware sales channel, and use this one in your browser.
+
 ### 6. Receiving Status Updates from Mollie
 
 Mollie notifies your shop about payment status updates.
