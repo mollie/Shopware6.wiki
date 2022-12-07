@@ -115,7 +115,7 @@ If the ID is known, only a payment status update happens.
 If you want to read more about local development or testing on subscriptions, please read this: [Subscription Development](Dev-Subscriptions)
 
 
-7. Cypress Tests
+### 7. Cypress Tests
 
 We love Cypress and we use it a lot!
 This is a crucial thing for us and helps us to deliver a high quality product.
