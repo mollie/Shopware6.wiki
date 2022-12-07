@@ -11,6 +11,7 @@ This page tells you a bit more about the tools and options you have with the Mol
 - [4. Receive Webhooks locally](#4-receive-webhooks-locally)
 - [5. Apple Pay Direct (online + local)](#5-apple-pay-direct-online--local)
 - [6. Subscriptions (online + local)](#6-subscriptions-online--local)
+- [7. Cypress Tests](#7-cypress-tests)
 
 ### 1. Test mode and Mollie sandbox
 
@@ -112,3 +113,18 @@ If that ID is not yet known in Shopware, a new order is created which is the bas
 If the ID is known, only a payment status update happens.
 
 If you want to read more about local development or testing on subscriptions, please read this: [Subscription Development](Dev-Subscriptions)
+
+
+7. Cypress Tests
+
+We love Cypress and we use it a lot!
+This is a crucial thing for us and helps us to deliver a high quality product.
+And it also means, that it's possible to test a full checkout process in your Shopware shop too (if you use our plugin, or just Mollie).
+
+Please check out our Cypress tests on Github.
+You can also build your own tests too.
+
+These 2 links should help you to get started
+
+* https://boxblinkracer.com/blog/cypress-shopware-mollie
+* https://github.com/boxblinkracer/cypress-mollie
