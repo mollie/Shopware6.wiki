@@ -12,10 +12,11 @@ Here is a short guide to get you onboarded:
 - [Start Testing](#5-start-testing)
 - [Receiving Status Updates from Mollie](#6-receiving-status-updates-from-mollie)
 - [Advanced Setups](#7-advanced-setups)
-  - [Receive Webhooks locally](#1-receive-webhooks-locally)
-  - [Apple Pay Direct locally](#2-apple-pay-direct-locally)
-  - [Subscriptions locally](#3-subscriptions-locally)
-  - [Use Dev-Fixtures](#4-use-dev-fixtures)
+  - [1. Receive Webhooks locally](#1-receive-webhooks-locally)
+  - [2. Apple Pay Direct locally](#2-apple-pay-direct-locally)
+  - [3. Subscriptions locally](#3-subscriptions-locally)
+  - [4. Use Dev-Fixtures](#4-use-dev-fixtures)
+  - [5. Swagger for Storefront and Headless](#5-swagger-for-storefront-and-headless)
 
 
 ### 1. Mollie Account
@@ -118,3 +119,16 @@ php bin/console fixture:load:group mollie-setup
 # Installs demo data such as categories, products and users
 php bin/console fixture:load:group mollie-demodata
 ```
+
+#### 5. Swagger for Storefront and Headless
+
+If you want to develop and test API requests and response in an easy way, then we have prepared a custom Swagger project in our "Tests" folder.
+This comes with an easy to use docker-compose.yml file (just check out the makefile in this folder).
+
+The Swagger page contains 2 views, 1 for the Storefront and API and 1 for Headless integrations.
+We did try to add everything that might be related to things you would usually test, and also added instructions and setup guides on these pages.
+
+You can of course also use other API calls that are not integrated on this page (this ist just a sample for typical cases).
+
+You should be able to start using the Shopware API within 2 minutes if you already have Docker installed.
+
