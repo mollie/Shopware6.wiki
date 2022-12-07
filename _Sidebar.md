@@ -13,6 +13,7 @@ Mollie Plugin
 
 - [Merchant Setup](Onboarding-Merchant)
 - [Agency Setup](Onboarding-Agency)
+- [QA and Testers](Onboarding-Testers)
 - [Contribution](Onboarding-Contribute)
 - [Local Playground](Onboarding-Playground)
 
