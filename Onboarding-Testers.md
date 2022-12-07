@@ -89,7 +89,7 @@ It will disable security checks that usually verify if a payment is really relat
 MOLLIE_DEV_MODE=1
 ```
 
-3. Confirm subscription with webhook or directly
+2. Create and confirm subscription with webhook or directly
 
 If you have a system that is able to receive webhooks, you don't need to do anything.
 If this is not the case, you can add another value to the ".env" file.
@@ -100,7 +100,9 @@ If it's OFF, subscriptions are confirmed (created) on an incoming successful web
 MOLLIE_CYPRESS_MODE=1
 ```
 
-5. Renewal with Webhook
+Now go ahead and purchase a product that has been marked as "subscription" in the Shopware Administration.
+
+3. Renewal with Webhook
 
 Now open Swagger, there is a webhook for subscriptions.
 Paste in your subscription ID (you can get it from the administration view of the subscription) and ANY Mollie transaction id (tr_xyz) from the Mollie dashboard.
