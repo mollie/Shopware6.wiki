@@ -33,7 +33,7 @@ You can find these in the folder `var/log` in your Shopware installation, next t
 The Mollie logs have a prefix "mollie_".
 
 If you want to get more insight on events and errors you might want to open
-your plugin configuration and enable the "Debug Logs" feature.
+your plugin configuration and enable the "Debug Mode" in the API Section.
 
 Please consider this will use more disk space.
 
