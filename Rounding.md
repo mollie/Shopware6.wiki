@@ -38,7 +38,7 @@ The good thing is - whatever happens, the customer always pays what Shopware dis
 
 ## How to enable this feature?
 
-You can enable the feature in the [plugin configuration](Plugin-configuration.md).
+You can enable the feature in the [plugin configuration](Plugin-configuration).
 
 In addition to this, you can also set a custom line item name and SKU in case you need to technically identify it in other
 systems such as ERP systems.
