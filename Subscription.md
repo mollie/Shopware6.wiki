@@ -88,11 +88,15 @@ In addition to this, all orders in the Shopware Administration will show you if 
 This can either be seen in the details of an order, or even in the order overview within our new Mollie columns.
 
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/subscription/admin-list.png" width="800px"/>
+
 Every subscription has a detail view that helps you to manage that subscription.
 You have links to customers, the initial order, as well as options to cancel, pause, resume or skip subscriptions (if enabled in the plugin configuration).
+
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/subscription/admin-detail.png" width="800px"/>
+
 The bottom of the detail page, shows a history for the current subscription.
 This helps you to identifiy everything that has been done with it.
+
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/subscription/admin-history.png" width="800px"/>
 
 
