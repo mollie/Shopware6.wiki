@@ -1,17 +1,23 @@
-- [Overview](#overview)
-- [Prepare Products](#prepare-products)
-- [The Checkout](#the-checkout)
-- [The Administration](#the-administration)
-- [The Storefront](#the-storefront)
-- [The Renewal Process](#the-renewal-process)
-- [Advanced Features](#advanced-features)
-    * [Renewal Reminder Events](#renewal-reminders-events)
-    * [E-Mail Templates (Renewal Reminder)](#e-mail-templates-renewal-reminder)
+<!-- TOC -->
+  * [Overview](#overview)
+  * [Prepare Products](#prepare-products)
+  * [The Checkout](#the-checkout)
+  * [The Administration](#the-administration)
+  * [The Storefront](#the-storefront)
+  * [The renewal process](#the-renewal-process)
+  * [Advanced Features](#advanced-features)
+    * [Renewal Reminders Events](#renewal-reminders-events)
+    * [E-Mail Templates (Renewal Reminder)](#e-mail-templates--renewal-reminder-)
     * [Flow Builder Events](#flow-builder-events)
     * [Allow customers to edit address for running subscriptions](#allow-customers-to-edit-address-for-running-subscriptions)
+    * [Allow customers to pause and resume running subscription](#allow-customers-to-pause-and-resume-running-subscription)
+    * [Allow customers to skip running subscriptions](#allow-customers-to-skip-running-subscriptions)
+    * [Skip subsription renewal if payment fails](#skip-subsription-renewal-if-payment-fails)
     * [Latest Notice Period before renewal](#latest-notice-period-before-renewal)
     * [Subscription Indicator](#subscription-indicator)
     * [Rules](#rules)
+<!-- TOC -->
+
 
 ## Overview
 
@@ -82,12 +88,18 @@ In addition to this, all orders in the Shopware Administration will show you if 
 This can either be seen in the details of an order, or even in the order overview within our new Mollie columns.
 
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/subscription/admin-list.png" width="800px"/>
+Every subscription has a detail view that helps you to manage that subscription.
+You have links to customers, the initial order, as well as options to cancel, pause, resume or skip subscriptions (if enabled in the plugin configuration).
+<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/subscription/admin-detail.png" width="800px"/>
+The bottom of the detail page, shows a history for the current subscription.
+This helps you to identifiy everything that has been done with it.
+<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/subscription/admin-history.png" width="800px"/>
+
 
 ## The Storefront
 
 Your customers can easily manage their subscriptions in their account in the Shopware storefront.
-This new page lists all subscriptions and allows you to update the payment method, change billing and shipping addresses and also to
-cancel a running subscription.
+This new page lists all subscriptions and allows you to update the payment method, change billing and shipping addresses, cancel a running subscription, or even pause, resume or skip it (depending on plugin configuration).
 
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/subscription/storefront-account.png" width="800px"/>
 
@@ -154,6 +166,31 @@ If activated, the storefront shows buttons next to the addresses of a subscripti
 > Please note, it's not possible to update the country of a subscription due to likely changes of tax related things.
 > Only the destination in that country can be adjusted. This also means that shipping might cost more after such a change,
 > while the customer is still charged the same price as before in Shopware! Please keep that in mind!
+
+### Allow customers to pause and resume running subscription
+
+The plugin configuration allows you to unlock the pause and resume features for subscriptions.
+
+If enabled your customers (and also administration users) can pause a running subscription. Once paused, it's also possible to resume it again.
+
+Such a change in the subscription interval, causes a new subscription (ID) to be generated inside Mollie. The previous once is technically cancelled.
+
+### Allow customers to skip running subscriptions
+
+The plugin configuration also has an option to allow customers (or admin users) to skip a running subscription.
+
+This cancels the current subscription, skips 1 interval, and creates a new subscription in Mollie with a starting date after this skipped interval.
+
+At the moment, only the "skip once" feature is possible.
+
+### Skip subsription renewal if payment fails
+
+Usually every new renwal attempt on the Mollie subscription side, creates a new order in Shopware. This also means, that failed payments also lead to new orders.
+
+In this case, your customers can easily complete the payment in their Shopware account.
+
+If you do not want to use that approach, you can avoid new orders being created on failed payment (renewal) attempts. In this case, only successful payments lead to new Shopware orders.
+
 
 ### Latest Notice Period before renewal
 

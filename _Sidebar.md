@@ -28,6 +28,7 @@ Mollie Plugin
 - [Plugin Configuration](Plugin-configuration)
 - [Payment Configuration](Payment-Configuration)
 - [Webhooks](Webhooks)
+- [Admin Permissions](Admin-Permissions)
 
 ## Payment Methods
 - [Apple Pay](Apple-Pay)
@@ -63,6 +64,7 @@ Mollie Plugin
 - [Headless Setup](Headless-setup-in-Shopware-6)
 - [Flow Builder](Flow-Builder)
 - [Connecting ERP/Order Management Software](ERP-Order-Management)
+- [Rounding](Rounding)
 
 ## Developer Guide
 - [Webhooks locally](Dev-Webhooks)

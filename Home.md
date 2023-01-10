@@ -27,6 +27,7 @@ Here we will guide you through the need to knows about the plugin for Shopware 6
 - [Plugin Configuration](Plugin-configuration)
 - [Payment Configuration](Payment-Configuration)
 - [Webhooks](Webhooks)
+- [Admin Permissions](Admin-Permissions)
 
 ## Payment Methods
 
@@ -63,6 +64,7 @@ Here we will guide you through the need to knows about the plugin for Shopware 6
 - [Headless Setup](Headless-setup-in-Shopware-6)
 - [Flow Builder](Flow-Builder)
 - [Connecting ERP/Order Management Software](ERP-Order-Management)
+- [Rounding](Rounding)
 
 ## Developer Guide
 Using payment plugins when developing your shop is not always the easiest part.
