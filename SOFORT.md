@@ -20,4 +20,7 @@ After a successful payment, the user will be redirected back to your Shopware sh
 
 ## What to consider?
 
-There's nothing to consider when using this payment method. It should just work!
+SOFORT is only possible in some countries
+Please see this list: https://help.mollie.com/hc/en-us/articles/115000310169-How-does-SOFORT-Banking-work-
+
+Besides this, there's nothing to consider when using this payment method. It should just work!
