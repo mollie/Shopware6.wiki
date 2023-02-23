@@ -45,7 +45,7 @@ When customers start a checkout and select credit card, they have the option to 
 If cards do already exist, then they will be visible and can be easily selected.
 It's still possible to add a new card.
 
-<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/oneclick-payments/checkout-save.png"/>
+<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/oneclick-payments/checkbox-save.png"/>
 
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/oneclick-payments/checkout.jpg"/>
 
