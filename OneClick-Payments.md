@@ -81,6 +81,7 @@ No credit card data is stored in the Shopware shop!
 All data is securely stored on the Mollie servers.
 
 At the moment, there is not even anything stored in the Shopware shop.
+
 However, this might change in the future where we probably store a few things in the database. This would only include none-sensitive data.
 
 
