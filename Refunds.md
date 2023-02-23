@@ -90,8 +90,8 @@ This will collect all items and mark every item as refunded in Mollie.
 > Please keep in mind, it will not reset the stock. 
 > Resetting the stock needs explicit information provided by you (described later).
 
-With this refund, and with all other refunds, you can also provide a custom description which will
-be used for the refund.
+With this refund, and with all other refunds, you can also provide a custom bank/card statement description as well as an internal description,
+which will be used for the refund.
 
 After your refund has been created, it will be displayed as PENDING in the list below.
 

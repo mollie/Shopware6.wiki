@@ -58,6 +58,7 @@ Mollie Plugin
 - [Commands](Commands)
 - [Shipments](Shipments)
 - [Refunds](Refunds)
+- [One-Click Payments](OneClick-Payments)
 - [Subscriptions](Subscription)
 - [Order State Automation](Order-state-automation)
 - [Maintenance Mode](Maintenance)

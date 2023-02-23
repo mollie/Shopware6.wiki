@@ -58,6 +58,7 @@ Here we will guide you through the need to knows about the plugin for Shopware 6
 - [Commands](Commands)
 - [Shipments](Shipments)
 - [Refunds](Refunds)
+- [One-Click Payments](OneClick-Payments)
 - [Subscriptions](Subscription)
 - [Order State Automation](Order-state-automation)
 - [Maintenance Mode](Maintenance)

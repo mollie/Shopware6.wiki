@@ -6,6 +6,7 @@
 - [Overview](#overview)
 - [Configuration](#configuration)
     - [Components](#components)
+    - [One-Click Payments](#one-click-payments)
 - [Workflow](#workflow)
 - [What to consider](#what-to-consider)
 - [Troubleshooting](#troubleshooting)
@@ -38,6 +39,16 @@ the payment process is triggered at Mollie and the customer will be
 navigated directly to the checkout finish page of Shopware without seeing a Mollie payment page.
 
 Credit card data is never stored in Shopware whether components are activated or not.
+
+### One-Click Payments
+
+Mollie allows customers to save their credit card for repeating orders.
+If you want to use this feature, just enable it in the plugin configuration.
+
+Customers will then get a checkbox to save their cards. Previously saved cards will be visible during the checkout.
+In addition to this, all saved cards are also visible on the payment methods page in the account, where they can also be removed again.
+
+If you want to read more about One-Click payments, please see this page: [One-Click Payments](OneClick-Payments)
 
 
 ## Workflow
