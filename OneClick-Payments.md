@@ -6,6 +6,9 @@
   * [Storefront](#storefront)
     * [Checkout](#checkout)
     * [Account](#account)
+  * [Restrictions](#restrictions)
+    * [Guest Accounts](#guest-accounts)
+    * [Subscriptions](#subscriptions)
   * [Where is the data stored?!](#where-is-the-data-stored-)
 <!-- TOC -->
 
@@ -42,6 +45,10 @@ When customers start a checkout and select credit card, they have the option to 
 If cards do already exist, then they will be visible and can be easily selected.
 It's still possible to add a new card.
 
+<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/oneclick-payments/checkout-save.png"/>
+
+<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/oneclick-payments/checkout.jpg"/>
+
 ### Account
 
 Customers need to be able to see their cards and also be able to remove them.
@@ -53,6 +60,19 @@ If cards are used for active subscriptions, a badge will be visible.
 It's not possible to delete these cards. Instead, the subscription need to be cancelled first (or updated to a new card).
 Default alerts and texts will be handled by Mollie for the customer journey, so you don't have to do anything.
 
+<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/oneclick-payments/account.png"/>
+
+## Restrictions
+
+### Guest Accounts
+
+One-Click payments are not possible for guest accounts.
+The "save" checkbox is not available to them.
+
+### Subscriptions
+
+Subscriptions automatically save the payment data.
+Therefore, no checkbox is visible for subscription payments.
 
 ## Where is the data stored?!
 
