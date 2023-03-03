@@ -73,6 +73,9 @@ If you have any problems by running credit card, please view the Shopware Logs t
 if an error happened. If so, it might already tell you what went wrong.
 Besides this, here are a few things that can go wrong.
 
+Most problems (like Mollie is undefined) happen because the Twig blocks are not correctly inherited.
+Please ensure that the **Mollie.js** file is loaded on your page.
+Here is the (current implementation) of the code that loads the file: https://github.com/mollie/Shopware6/blob/master/src/Resources/views/storefront/page/checkout/confirm/index.html.twig
 
 #### Components not visible
 The components are added to the Shopware default theme.
