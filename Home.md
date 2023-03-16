@@ -35,6 +35,7 @@ Here we will guide you through the need to knows about the plugin for Shopware 6
 - [Apple Pay Direct](Apple-Pay-Direct)
 - [Bancontact](Bancontact)
 - [Belfius](Belfius)
+- [Billie](Billie)
 - [Credit Card](Credit-Card)
 - [EPS](EPS)
 - [Giftcard](Giftcard)
