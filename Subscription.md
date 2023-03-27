@@ -4,6 +4,7 @@
   * [The Checkout](#the-checkout)
   * [The Administration](#the-administration)
   * [The Storefront](#the-storefront)
+    * [Update Payment Method](#update-payment-method)
   * [The renewal process](#the-renewal-process)
   * [Advanced Features](#advanced-features)
     * [Renewal Reminders Events](#renewal-reminders-events)
@@ -17,7 +18,6 @@
     * [Subscription Indicator](#subscription-indicator)
     * [Rules](#rules)
 <!-- TOC -->
-
 
 ## Overview
 
@@ -99,13 +99,19 @@ This helps you to identifiy everything that has been done with it.
 
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/subscription/admin-history.png" width="800px"/>
 
-
 ## The Storefront
 
 Your customers can easily manage their subscriptions in their account in the Shopware storefront.
 This new page lists all subscriptions and allows you to update the payment method, change billing and shipping addresses, cancel a running subscription, or even pause, resume or skip it (depending on plugin configuration).
 
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/subscription/storefront-account.png" width="800px"/>
+
+### Update Payment Method
+
+Customers can update their payment method by using the context menu button of a subscription in the storefront.
+This will bring them to the Mollie payment page.
+If the payment of 0,00 (EUR) is successful, the new mandate will be used for upcoming payments for this subscription.
+
 
 ## The renewal process
 
@@ -120,6 +126,7 @@ with non-subscription orders!
 One thing to keep in mind is, that renewed orders are NO orders in Mollie (ord_xxxx). They are only transactions (tr_xxx).
 Orders that only have a transaction (tr_xxx) cannot be shipped in Mollie. Also the refund manager does only execute amount-refunds
 because no line items are known inside the Mollie Dashboard. This is a limitation by Mollie itself, so we cannot do anything against it at the moment.
+
 
 ## Advanced Features
 
@@ -194,7 +201,6 @@ Usually every new renwal attempt on the Mollie subscription side, creates a new 
 In this case, your customers can easily complete the payment in their Shopware account.
 
 If you do not want to use that approach, you can avoid new orders being created on failed payment (renewal) attempts. In this case, only successful payments lead to new Shopware orders.
-
 
 ### Latest Notice Period before renewal
 
