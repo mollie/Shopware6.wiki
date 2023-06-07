@@ -69,6 +69,7 @@ Mollie Plugin
 - [Rounding](Rounding)
 
 ## Developer Guide
+- [Artifacts (JS)](Dev-Artifacts)
 - [Webhooks locally](Dev-Webhooks)
 - [Subscription Development](Dev-Subscriptions)
 - [Apple Pay Development](Dev-Apple-Pay)

@@ -12,12 +12,11 @@ Here is a short guide to get you onboarded:
 - [Start Testing](#5-start-testing)
 - [Receiving Status Updates from Mollie](#6-receiving-status-updates-from-mollie)
 - [Advanced Setups](#7-advanced-setups)
-  - [1. Receive Webhooks locally](#1-receive-webhooks-locally)
-  - [2. Apple Pay Direct locally](#2-apple-pay-direct-locally)
-  - [3. Subscriptions locally](#3-subscriptions-locally)
-  - [4. Use Dev-Fixtures](#4-use-dev-fixtures)
-  - [5. Swagger for Storefront and Headless](#5-swagger-for-storefront-and-headless)
-
+    - [1. Receive Webhooks locally](#1-receive-webhooks-locally)
+    - [2. Apple Pay Direct locally](#2-apple-pay-direct-locally)
+    - [3. Subscriptions locally](#3-subscriptions-locally)
+    - [4. Use Dev-Fixtures](#4-use-dev-fixtures)
+    - [5. Swagger for Storefront and Headless](#5-swagger-for-storefront-and-headless)
 
 ### 1. Mollie Account
 
@@ -37,7 +36,6 @@ The most convenient ones for you would be the installation from the list of offi
 
 * [Stable Releases](Installation-Github)
 * [Composer Installation](Installation-Composer)
-
 
 ### 3. Configure API Keys
 
@@ -75,19 +73,16 @@ Please read more here: [Required Webhooks](Webhooks)
 
 If you are developing locally, please see our advanced setup below to learn how to easily receive webhooks on your local machine.
 
-
 ### 7. Advanced Setups
 
 #### 1. Receive Webhooks locally
 
 If you want to receive Mollie webhooks locally on your developer machine, please read our separate guide on this:  [Local Webhooks](Dev-Webhooks)
 
-
 #### 2. Apple Pay Direct locally
 
 If you develop Apple Pay Direct features for your customer, you can fully test this on your local machine.
 Please read our separate guide on this:  [Apple Pay Direct Development](Dev-Apple-Pay)
-
 
 #### 3. Subscriptions locally
 
@@ -132,3 +127,6 @@ You can of course also use other API calls that are not integrated on this page 
 
 You should be able to start using the Shopware API within 2 minutes if you already have Docker installed.
 
+#### 6. Storefront Artifacts
+
+If you want to use the Shopware default Javascript artifacts, please see this page: [Development Artifacs](Dev-Artifacts)

@@ -54,7 +54,7 @@ In most cases, you do not need this button, because it should all work out of th
 
 | Configuration                     | Default | Description                                                                                                                                                      |
 |-----------------------------------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Enable Refund Manager             | YES     | Enable or disable the Refund Manager in the Administration. Disable to avoid employees using it, if an external system is responsible for your refund processes. |
+| Enable Refund Manager             | YES     | Enable or dis[docker-compose.yml](..%2F..%2F..%2F..%2Fdiw-installer%2Fcustomers%2Fmollie%2Fsw6%2Fdocker%2Fdocker-compose.yml)able the Refund Manager in the Administration. Disable to avoid employees using it, if an external system is responsible for your refund processes. |
 | Automatically include Stock-Reset | YES     | If enabled, the quantity for the stock-reset is automatically filled in as soon as you enter something in the "quantity to refund" field.                        |
 | Verify Refunds                    | YES     | If enabled, a verification checkbox needs to be confirmed before you can start the refund. We recommend this to avoid accidental refunds or stock resets.        |
 | Show Instructions                 | YES     | Shows the instructions in the Refund Manager. You can turn these off, once you are familiar with all the features.                                               |
@@ -93,4 +93,8 @@ In most cases, you do not need this button, because it should all work out of th
 | Line item name                       | -       | Set a custom name for your separate line item. This helps if you need to identify it in another system.                                                                                              |
 | Line item SKU                        | -       | Set a custom SKU for your separate line item. This helps if you need to identify it in another system.                                                                                               |
 
+### Javascript
 
+| Configuration                   | Default | Description                                                                                                                                                                                                                |
+|---------------------------------|---------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Use Shopware Default Javascript | NO      | Turn this on to avoid the custom "mollie-payments.js" resource being used for the Storefront. In this case the Mollie parts will be part of the "all.js" file again. This requires you to rebuild the storefront yourself. |

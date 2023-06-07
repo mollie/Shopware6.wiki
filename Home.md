@@ -78,6 +78,7 @@ If you want to develop and contribute, please see also this page about installat
 https://github.com/mollie/Shopware6/blob/master/CONTRIBUTING.md
 
 
+- [Artifacts (JS)](Dev-Artifacts)
 - [Webhooks locally](Dev-Webhooks)
 - [Subscription Development](Dev-Subscriptions)
 - [Apple Pay Development](Dev-Apple-Pay)
