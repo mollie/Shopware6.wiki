@@ -68,6 +68,8 @@ This is the list:
 * Giropay
 * PayPal
 
+As bank-based payment methods like SOFORT, iDeal, eps, etc. require consumer interaction, all subsequent payments will be done as SEPA Direct Debit payments. Only the first payment is created through an online authorization.
+
 Also, mixed carts are not possible (subscription + non-subscription).
 This is because in combination with Shopware rules, it can happen that shipping costs and more would change when renewing the order the first time.
 Because, as you know, only the subscription item in the cart would be renewed, and it's just not possible to determine the correct amount that your
