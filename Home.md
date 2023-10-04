@@ -41,17 +41,19 @@ Here we will guide you through the need to knows about the plugin for Shopware 6
 - [Giftcard](Giftcard)
 - [Giropay](Giropay)
 - [iDEAL](iDEAL)
+- [in3](IN3)
 - [KBC / CBC](KBC-CBC)
 - [Klarna Pay Later](Klarna-Pay-Later)
 - [Klarna Pay Now](Klarna-Pay-Now)
 - [Klarna Slice It](Klarna-Slice-It)
 - [PayPal](PayPal)
 - [Paysafecard](Paysafecard)
+- [POS Terminals](POS)
 - [Przelewy24](Przelewy24)
 - [SEPA Bank Transfer](SEPA-Bank-Transfer)
 - [SOFORT](SOFORT)
+- [TWINT](TWINT)
 - [Voucher](Voucher)
-- [in3](IN3)
 
 
 ## Mixed
