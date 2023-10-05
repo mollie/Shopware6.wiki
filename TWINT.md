@@ -19,4 +19,4 @@ After a successful payment, the user will be redirected back to your Shopware sh
 
 ## What to consider?
 
-TWINT does only work for billing addresses in Switzerland.
+TWINT does only work for the currency CHF (Schweizer Franken).
