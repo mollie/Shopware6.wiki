@@ -46,7 +46,8 @@ This will bring up a dialog where you can enter the quantity to be shipped, alon
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipment/ship-dialog.png" width="500px"/>
 
 <hr />
-You can also batch ship several Products in on order. If you click on the "Ship through Mollie" button in the Mollie section of the order
+You can also batch ship several Products in on order. 
+If you click on the "Ship through Mollie" button in the Mollie section of the order.
 
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipment/batch_shippment_button.png" width="500px"/>
 
