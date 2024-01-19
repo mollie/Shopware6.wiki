@@ -46,9 +46,16 @@ This will bring up a dialog where you can enter the quantity to be shipped, alon
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipment/ship-dialog.png" width="500px"/>
 
 <hr />
+You can also batch ship several Products in on order. If you click on the "Ship through Mollie" button in the Mollie section of the order
+
+<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipment/batch_shippment_button.png" width="500px"/>
+
+You will see a modal form where you can define which items should be shipped with a specific quantity.
+
+<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipment/batch_shipment_dialog.png" width="500px"/>
+<hr />
 
 Ship the order, and you should immediately see this information in the Mollie Dashboard.
-
 
 ## 2. Automatic Shipping
 
