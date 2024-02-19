@@ -53,6 +53,7 @@ Here we will guide you through the need to knows about the plugin for Shopware 6
 - [SEPA Bank Transfer](SEPA-Bank-Transfer)
 - [SOFORT](SOFORT)
 - [TWINT](TWINT)
+- [Blik](Blik)
 - [Voucher](Voucher)
 
 
