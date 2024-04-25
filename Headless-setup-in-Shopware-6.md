@@ -61,8 +61,7 @@ Let's be honest, there's nothing you really have to do, besides making sure API 
 If you want to use the Shopware PWA, then you need a Storefront Sales Channel.
 But that is already the scope of the installation guide of the PWA.
 
-> If you want to use components such as credit-card-input and iDEAL dropdowns, then this is not part of the Mollie Plugin itself.
-> There will be an additional library for Vue.js that will provide you options for this later.
+If you want to use components such as credit-card-input and iDEAL dropdowns, then this is not part of the Mollie Plugin itself. We have created [an additional library](https://www.npmjs.com/package/nuxt-mollie-payments-components) that provides these.
 
 If you want to set up a custom headless option, you basically only need our easy API guide for developers, that will be explained next.
 
