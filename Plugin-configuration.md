@@ -50,6 +50,7 @@ In most cases, you do not need this button, because it should all work out of th
 | Order Lifetime Days           | -       | Here you can provide your custom order lifetime in days orders. This due date is sent to Mollie. Mollie will automatically expire an order created at Mollie after the configured amount of days has passed.                                                 |
 | Automatic Shipping            | ON      | If enabled, the plugin will automatically trigger a shipment at Mollie when the delivery status transitions to 'shipped'.                                                                                                                                    |
 | Automatic Cancellation        | ON      | If enabled, the plugin will automatically cancel Mollie orders when being cancelled in Shopware. Only orders that are created, authorized or partially shipped will be cancelled. If partially shipped, only items that where not shipped will be cancelled. |
+| Automatic Expiration      | OFF      | If enabled, the plugin will automatically set payment status to "canceled" for orders with payment status "in progress" which were created within last two weeks. This enables the user to continue the payment process of their order |
 
 ### Refund Manager
 
@@ -59,7 +60,9 @@ In most cases, you do not need this button, because it should all work out of th
 | Automatically include Stock-Reset | YES     | If enabled, the quantity for the stock-reset is automatically filled in as soon as you enter something in the "quantity to refund" field.                        |
 | Verify Refunds                    | YES     | If enabled, a verification checkbox needs to be confirmed before you can start the refund. We recommend this to avoid accidental refunds or stock resets.        |
 | Show Instructions                 | YES     | Shows the instructions in the Refund Manager. You can turn these off, once you are familiar with all the features.                                               |
-
+| Create Credit Notes                    | YES       | Automatically create a credit note in Shopware when a refund is processed.                                                                                       
+| Credit Note Prefix                     | Refund:   | Prefix added to the label of a copied line item in the credit note. The original line item remains unchanged.                                                    |
+| Credit Note Suffix                     | (empty)   | Suffix added to the label of a copied line item in the credit note. The original line item remains unchanged.                                                    |
 ### Order State Automation
 
 | Configuration                  | Default | Description                                                                                                                                                                                                                                                                                                                                                                                                          |
