@@ -405,7 +405,7 @@ Please send these as JSON body in the POST request.
    "amount": 15,
    "items" : [
       {
-        "id" : "sw-item-id-123",
+        "id" : "sw-order-item-id-123",
         "quantity": 3,
         "amount" : 5,
         "resetStock": 2
