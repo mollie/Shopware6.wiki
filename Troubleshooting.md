@@ -87,7 +87,7 @@ The plugin can be installed in the following places:
 - `custom/plugin/MolliePayments`
 - `custom/static-plugins/MolliePayments`
 - `vendor/kiener/mollie-payments-plugin`
-- `vendor/store.shopware/molliepayments`
+- `vendor/store.shopware.com/molliepayments`
 
 Please ensure the plugin is installed in only one location.
 
