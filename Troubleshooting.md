@@ -140,3 +140,7 @@ If the order is authorized, but the payment is not yet captured, a refund is not
 In Shopware, you can configure both vertical and horizontal taxes in the sales channel. However, the Mollie API does not support both configurations, which can lead to rounding issues. This may cause the total order amount to differ from the sum of the line items.
 
 To address this, you can enable the "rounding diff" option in the plugin settings. This will add the rounding difference as a separate line item in the order.
+
+## 6. Mollie API V1 shutdown
+
+Mollie announced that the API V1 has reached end of life. The Shopware 6 Plugin is using V2 since Version 1. If you have a newer Version then everything should work.
