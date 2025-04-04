@@ -122,6 +122,11 @@ Several factors can cause issues here:
 - Webhook not working: After the order is shipped, Mollie sends a webhook to the shop. Ensure the webhook URL is accessible from Mollie. You can check the webhook status in the Mollie Dashboard by viewing the order’s history.
 - If the status still doesn’t change, verify that Shopware can transition the status from "Authorized" to "Reopen" and then to "Paid." Sometimes, the Shopware state machine is not properly configured, preventing the status change.
 
+### 3.11 Klarna for Digital Products
+
+Klarna does mark the order as "Paid" when the order is shipped. If you have digital products, you cannot ship them within shopware.
+For this case, please use the Flow Builder from Shopware. Here you can create a rule and mark the order as shipped with a flow builder action.
+
 ## 4. Refunds
 
 ### 4.1 Refund on Authorized Payment Does Not Work
