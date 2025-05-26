@@ -2,15 +2,14 @@ Here you can find a list of different problems along with possible solutions.
 Let us know if anything is missing!
 
 <!-- TOC -->
-
-* [1. Orders](#1-orders)
+  * [1. Orders](#1-orders)
     * [1.1 Order Error Payment Method not enabled](#11-order-error-payment-method-not-enabled)
     * [1.2 Order is refunded but stays paid](#12-order-is-refunded-but-stays-paid)
     * [1.3 Order Status not updated in Shopware](#13-order-status-not-updated-in-shopware)
     * [1.4 Why is there a status "open" in the order transition?](#14-why-is-there-a-status-open-in-the-order-transition)
-* [2. Payment Status](#2-payment-status)
+  * [2. Payment Status](#2-payment-status)
     * [2.1 Payment Status Set Twice](#21-payment-status-set-twice)
-* [3. Payment Methods](#3-payment-methods)
+  * [3. Payment Methods](#3-payment-methods)
     * [3.1 Payment Not Working – Error After Checkout](#31-payment-not-working--error-after-checkout)
     * [3.2 Subscriptions with PayPal Not Working](#32-subscriptions-with-paypal-not-working)
     * [3.3 PayPal Express Not Shown in Shopware](#33-paypal-express-not-shown-in-shopware)
@@ -22,12 +21,12 @@ Let us know if anything is missing!
     * [3.9 Klarna Pay Now, Pay Later, and Slice It Not Working](#39-klarna-pay-now-pay-later-and-slice-it-not-working)
     * [3.10 Klarna Payment Status Does Not Change to "Paid" and Stays in "Authorized"](#310-klarna-payment-status-does-not-change-to-paid-and-stays-in-authorized)
     * [3.11 Klarna for Digital Products](#311-klarna-for-digital-products)
-* [4. Refunds](#4-refunds)
+  * [4. Refunds](#4-refunds)
     * [4.1 Refund on Authorized Payment Does Not Work](#41-refund-on-authorized-payment-does-not-work)
-* [5. Rounding](#5-rounding)
+  * [5. Rounding](#5-rounding)
     * [5.1 Order Could Not Be Created Due to Amount Being a Few Cents Off](#51-order-could-not-be-created-due-to-amount-being-a-few-cents-off)
-* [6. Mollie API V1 shutdown](#6-mollie-api-v1-shutdown)
-
+  * [6. Mollie API V1 shutdown](#6-mollie-api-v1-shutdown)
+  * [7. Install older versions](#7-install-older-versions)
 <!-- TOC -->
 
 ## 1. Orders
@@ -172,3 +171,14 @@ To address this, you can enable the "rounding diff" option in the plugin setting
 ## 6. Mollie API V1 shutdown
 
 Mollie announced that the API V1 has reached end of life. The Shopware 6 Plugin is using V2 since Version 1. If you have a newer Version then everything should work.
+
+
+## 7. Install older versions
+
+If you somehow need to install older versions of the plugin, you can do so by installing the plugin
+from a ZIP file of previous versions.
+
+Please see this page: [Github Releases](Installation-Github)
+
+> Attention, keep in mind that due to possible database changes and other things, we cannot always guarantee 
+> a smooth downgrade of the plugin. Please test the downgrade in a test environment first before applying it to your production shop.
