@@ -1,8 +1,35 @@
 Here you can find a list of different problems along with possible solutions.
 Let us know if anything is missing!
 
+<!-- TOC -->
 
-  
+* [1. Orders](#1-orders)
+    * [1.1 Order Error Payment Method not enabled](#11-order-error-payment-method-not-enabled)
+    * [1.2 Order is refunded but stays paid](#12-order-is-refunded-but-stays-paid)
+    * [1.3 Order Status not updated in Shopware](#13-order-status-not-updated-in-shopware)
+    * [1.4 Why is there a status "open" in the order transition?](#14-why-is-there-a-status-open-in-the-order-transition)
+* [2. Payment Status](#2-payment-status)
+    * [2.1 Payment Status Set Twice](#21-payment-status-set-twice)
+* [3. Payment Methods](#3-payment-methods)
+    * [3.1 Payment Not Working – Error After Checkout](#31-payment-not-working--error-after-checkout)
+    * [3.2 Subscriptions with PayPal Not Working](#32-subscriptions-with-paypal-not-working)
+    * [3.3 PayPal Express Not Shown in Shopware](#33-paypal-express-not-shown-in-shopware)
+    * [3.4 Google Pay Not Visible in Shopware but Visible in Mollie Dashboard](#34-google-pay-not-visible-in-shopware-but-visible-in-mollie-dashboard)
+    * [3.5 iDEAL Dropdown Still Visible After Plugin Update](#35-ideal-dropdown-still-visible-after-plugin-update)
+    * [3.6 Billie Not Visible in Checkout](#36-billie-not-visible-in-checkout)
+    * [3.7 Shopware Redirects to Old Payment Method, Even After Selecting a New One](#37-shopware-redirects-to-old-payment-method-even-after-selecting-a-new-one)
+    * [3.8 SEPA Direct Debit Not Working](#38-sepa-direct-debit-not-working)
+    * [3.9 Klarna Pay Now, Pay Later, and Slice It Not Working](#39-klarna-pay-now-pay-later-and-slice-it-not-working)
+    * [3.10 Klarna Payment Status Does Not Change to "Paid" and Stays in "Authorized"](#310-klarna-payment-status-does-not-change-to-paid-and-stays-in-authorized)
+    * [3.11 Klarna for Digital Products](#311-klarna-for-digital-products)
+* [4. Refunds](#4-refunds)
+    * [4.1 Refund on Authorized Payment Does Not Work](#41-refund-on-authorized-payment-does-not-work)
+* [5. Rounding](#5-rounding)
+    * [5.1 Order Could Not Be Created Due to Amount Being a Few Cents Off](#51-order-could-not-be-created-due-to-amount-being-a-few-cents-off)
+* [6. Mollie API V1 shutdown](#6-mollie-api-v1-shutdown)
+
+<!-- TOC -->
+
 ## 1. Orders
 
 ### 1.1 Order Error Payment Method not enabled
@@ -19,7 +46,6 @@ the payment method is also enabled there.
 
 Please note, some payment methods need to be verified if you meet the requirements to be able to use them.
 
-
 ### 1.2 Order is refunded but stays paid
 
 With one of the recent changes in Mollie, the process of a refund takes a bit.
@@ -27,8 +53,8 @@ So if you start a refund, it's not automatically refunded and thus appears as "p
 Once the refund is complete, it will be automatically updated in Shopware using webhook notifications.
 You can open the transaction in the Mollie dashboard to see if a refund is in process.
 
-
 ### 1.3 Order Status not updated in Shopware
+
 If you are wondering why the order or payment status of your order is not updated, then we might need more information from you when supporting you.
 Mollie should usually contact the Shopware shop about updates of a certain order.
 
@@ -39,8 +65,8 @@ If it was successful, your order should have been updated in Shopware. In that c
 Verify the dates and times of the transitions. Do they match the webhook? If you place the mouse above a timestamp, does it show a different system that executed a wrong transition?
 Is another third party plugin or a custom made plugin involved?
 
-
 ### 1.4 Why is there a status "open" in the order transition?
+
 Shopware does not always allow every single transition.
 So it's not possible to transition something from "Done" to "In Progress". This does only with by doing a transition to "open" in between.
 In order to allow you a smooth configuration of your target states, the Mollie plugin handles those "helping transitions" autoamtically for you
@@ -84,6 +110,7 @@ Google Pay has not yet been implemented in the Shopware plugin.
 Please ensure that the plugin is installed only once on your system. In Shopware, a plugin can be located in multiple places, and sometimes it may be installed in different locations during testing. If this happens, Shopware may load files from multiple locations, causing issues.
 
 The plugin can be installed in the following places:
+
 - `custom/plugin/MolliePayments`
 - `custom/static-plugins/MolliePayments`
 - `vendor/kiener/mollie-payments-plugin`
@@ -118,6 +145,7 @@ For more information, refer to this [guide](https://help.mollie.com/hc/en-gb/art
 Klarna does not mark the payment as "Paid" immediately after checkout. Within Klarna, the payment is first captured when the order is shipped, and then the payment is marked as "Paid."
 
 Several factors can cause issues here:
+
 - The order must be marked as "shipped" in the Mollie Dashboard. You can do this manually or enable the automatic shipping in the plugin configuration, which will notify Mollie when the shipment status in Shopware is updated to "shipped." You can also ship individual items within Shopware administration. If some items cannot be shipped, you must cancel those line items.
 - Webhook not working: After the order is shipped, Mollie sends a webhook to the shop. Ensure the webhook URL is accessible from Mollie. You can check the webhook status in the Mollie Dashboard by viewing the order’s history.
 - If the status still doesn’t change, verify that Shopware can transition the status from "Authorized" to "Reopen" and then to "Paid." Sometimes, the Shopware state machine is not properly configured, preventing the status change.
