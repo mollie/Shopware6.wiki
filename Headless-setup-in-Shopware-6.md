@@ -20,6 +20,7 @@ Here is a list of URLs that need to be available for the Mollie API and your cus
 
 * /api/mollie/webhook/*
 * /api/mollie/return/*
+* /payment/finalize-transaction (shopwares redirect URL)
 
 Once this is configured, our automatic route detection does the rest for you.
 
