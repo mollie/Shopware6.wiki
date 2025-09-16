@@ -48,16 +48,17 @@ It contains the financial refund through Mollie, an optional reset of the availa
 To offer everyone a good experience right from within Shopware, we've created the matching Administration module,
 which can be used, but is not the only way for the refund process.
 
-> If you have any ideas, we would love to hear these.
+> If you have any ideas, we would love to hear them.
 > We're always more than happy to improve our services for you.
 
 
 <hr />
 
 
-The Refund Manager can be found in the `Mollie Actions` context button within the order in the Shopware Administration.
+The Refund Manager can be found in the `Mollie` section within the order in the Shopware Administration.
 
-<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/refund/refund-manager-open.png" width="800px"/>
+<img width="976" height="252" alt="image" src="https://github.com/user-attachments/assets/0da38696-1f9b-4889-9c90-53a1132c5082" />
+
 
 
 This will open a modal with the full Refund Manager.
