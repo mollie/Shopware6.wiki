@@ -46,6 +46,7 @@ Here we will guide you through the need to knows about the plugin for Shopware 6
 - [Paysafecard](Paysafecard)
 - [SEPA Bank Transfer](SEPA-Bank-Transfer)
 - [PayPal](PayPal)
+- [Paypal Express](PayPal-express)
 - [POS Terminals](POS)
 - [Przelewy24](Przelewy24)
 - [TWINT](TWINT)
@@ -71,6 +72,8 @@ Here we will guide you through the need to knows about the plugin for Shopware 6
 - [Klarna Slice It](Klarna-Slice-It)
 - [in3](IN3)
 
+### No Supported
+ - Google Pay
 
 ## Mixed
 
