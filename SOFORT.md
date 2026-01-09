@@ -2,6 +2,8 @@
   <img src="https://www.mollie.com/external/icons/payment-methods/sofort.png"/>
 </p>
 
+> Attention, this payment method has been deprecated and is now available inside Klarna ONE!
+
 
 Mollie allows you to quickly and easily accept payments through SOFORT Banking, a European-wide payment method available in 8 countries. It only takes 10 minutes to start receiving payments through SOFORT Banking and there are no hidden fees involved, you only pay for successful transactions.
 

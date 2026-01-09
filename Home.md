@@ -41,6 +41,7 @@ Here we will guide you through the need to knows about the plugin for Shopware 6
 - [Giftcard](Giftcard)
 - [Giropay](Giropay)
 - [iDEAL](iDEAL)
+- [iDEAL in3](IN3)
 - [KBC / CBC](KBC-CBC)
 - [Klarna One](Klarna-One)
 - [Paysafecard](Paysafecard)
@@ -66,7 +67,6 @@ Here we will guide you through the need to knows about the plugin for Shopware 6
 - [Bizum](Bizum)
 
 ### Deprecated
-- [in3](IN3)
 - [Klarna Pay Later](Klarna-Pay-Later)
 - [Klarna Pay Now](Klarna-Pay-Now)
 - [Klarna Slice It](Klarna-Slice-It)

@@ -2,6 +2,7 @@
   <img src="https://www.mollie.com/external/icons/payment-methods/klarnasliceit.png"/>
 </p>
 
+> Attention, this payment method has been deprecated and is now available inside Klarna ONE!
 
 Klarna is a flexible payment solution, which allows your customers various, flexible, ways to pay. With Mollie you can integrate Klarna: Slice it quickly and start processing payments right away. You only pay for successful transactions, no hidden fees involved.
 

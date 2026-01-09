@@ -2,6 +2,8 @@
   <img src="https://www.mollie.com/external/icons/payment-methods/klarnapaynow.png"/>
 </p>
 
+> Attention, this payment method has been deprecated and is now available inside Klarna ONE!
+
 Klarna "Pay Now" allows your customers to order in your shop and immediately pay using their Klarna account.
 
 Though, this payment works exactly like "Pay Later", it can help your customers to easily decide
