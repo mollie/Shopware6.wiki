@@ -92,12 +92,15 @@ Use this URL and provide the Shopware order number as well as the article number
 If you add a quantity, only that quantity of the article will be shipped.
 If you skip the quantity the full position of that article is being shipped.
 
+The endpoint is implemented to accept either the product number or the product ID of the article.
+This helps external systems to easily execute shipments without having to look up additional internal IDs.
+
 ```ruby 
 # Ship the full position of the article
-https://my-shop.domain/api/mollie/ship/item?order=(swOrderNumber)&item=(swArticleNumber)
+https://my-shop.domain/api/mollie/ship/item?order=(swOrderNumber)&item=(swProductNumber|swProductId)
 
 # Ship only 2 items of that article position
-https://my-shop.domain/api/mollie/ship/item?order=(swOrderNumber)&item=(swArticleNumber)&quantity=2
+https://my-shop.domain/api/mollie/ship/item?order=(swOrderNumber)&item=(swProductNumber|swProductId)&quantity=2
 ```
 
 
@@ -130,7 +133,7 @@ Follow this guide to configure a full tracking of your shipments.
 
 ### Shopware Shipping Methods
 We start by updating our shipping methods in Shopware.
-Open the Shopware Settings / Shippigns in the administration and edit the details of your existing ones.
+Open the Shopware Settings / Shippings in the administration and edit the details of your existing ones.
 
 Only the name of the entry and the tracking url are important for Mollie.
 
