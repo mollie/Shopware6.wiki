@@ -48,10 +48,19 @@ Mollie Plugin
 - [Paysafecard](Paysafecard)
 - [POS Terminals](POS)
 - [Przelewy24](Przelewy24)
-- [SEPA Bank Transfer](SEPA-Bank-Transfer)
-- [SOFORT](SOFORT)
+- [SEPA Bank Transfer](SEPA-Bank-Transfer) 
 - [TWINT](TWINT)
 - [Voucher](Voucher)
+
+### Deprecated
+- [in3](IN3)
+- [Klarna Pay Later](Klarna-Pay-Later)
+- [Klarna Pay Now](Klarna-Pay-Now)
+- [Klarna Slice It](Klarna-Slice-It)
+- [SOFORT](SOFORT)
+
+### Not yet Supported
+- Google Pay
 
 
 ## Mixed
