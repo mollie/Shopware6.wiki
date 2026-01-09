@@ -72,7 +72,7 @@ Here we will guide you through the need to knows about the plugin for Shopware 6
 - [Klarna Slice It](Klarna-Slice-It)
 - [SOFORT](SOFORT)
 
-### Not yet Supported
+### Not yet available
  - Google Pay
 
 ## Mixed

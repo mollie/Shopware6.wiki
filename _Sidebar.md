@@ -45,6 +45,7 @@ Mollie Plugin
 - [KBC / CBC](KBC-CBC)
 - [Klarna One](Klarna-One)
 - [PayPal](PayPal)
+- [Paypal Express](PayPal-express)
 - [Paysafecard](Paysafecard)
 - [POS Terminals](POS)
 - [Przelewy24](Przelewy24)
@@ -59,7 +60,7 @@ Mollie Plugin
 - [Klarna Slice It](Klarna-Slice-It)
 - [SOFORT](SOFORT)
 
-### Not yet Supported
+### Not yet available
 - Google Pay
 
 
