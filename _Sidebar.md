@@ -67,8 +67,7 @@ Mollie Plugin
 - [Swish](Swish)
 - [Bizum](Bizum)
 
-### Deprecated
-- [in3](IN3)
+### Deprecated 
 - [Klarna Pay Later](Klarna-Pay-Later)
 - [Klarna Pay Now](Klarna-Pay-Now)
 - [Klarna Slice It](Klarna-Slice-It)
