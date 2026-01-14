@@ -83,8 +83,18 @@ This means that the credentials and tokens for the Shopware API are required to 
 ### Full Shipment
 Use this URL and provide the Shopware order number to start a full shipment of all items in your order.
 
-```ruby 
-https://my-shop.domain/api/mollie/ship/order?number=(swOrderNumber)
+```ruby
+https://my-shop.domain/api/mollie/ship/order
+```
+
+The API accepts POST requests with the json payload looking like this:
+```json
+{
+    "orderNumber": "10001",
+    "trackingCarrier": "DHL",
+    "trackingCode": "123456789",
+    "trackingUrl": "https://example.com"
+}
 ```
 
 ### Partial Shipment
@@ -92,15 +102,39 @@ Use this URL and provide the Shopware order number as well as the article number
 If you add a quantity, only that quantity of the article will be shipped.
 If you skip the quantity the full position of that article is being shipped.
 
-The endpoint is implemented to accept either the product number or the product ID of the article.
+The endpoint is implemented to accept either the product number or the product ID of the article. You can also use Mollie's `odl_` line item IDs.
 This helps external systems to easily execute shipments without having to look up additional internal IDs.
 
-```ruby 
-# Ship the full position of the article
-https://my-shop.domain/api/mollie/ship/item?order=(swOrderNumber)&item=(swProductNumber|swProductId)
+1. Ship the full position of the article
 
-# Ship only 2 items of that article position
-https://my-shop.domain/api/mollie/ship/item?order=(swOrderNumber)&item=(swProductNumber|swProductId)&quantity=2
+```ruby 
+https://my-shop.domain/api/mollie/ship/item
+```
+Example JSON:
+```json
+{
+    "orderNumber": "10001",
+    "productNumber": "odl_F6TAp7LR83vaekZvAKjKJ", // or Shopware Product Number
+    "trackingCarrier": "DHL",
+    "trackingCode": "1",
+    "trackingUrl": "https://example.com"
+}
+```
+2. Ship only 2 items of that article position
+
+```ruby
+https://my-shop.domain/api/mollie/ship/item
+```
+Example JSON:
+```json
+{
+    "orderNumber": "10001",
+    "productNumber": "SWDEMO10001", // or Mollie line item ID
+    "quantity": "1",
+    "trackingCarrier": "DHL",
+    "trackingCode": "1",
+    "trackingUrl": "https://example.com"
+}
 ```
 
 
