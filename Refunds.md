@@ -453,3 +453,6 @@ When you are ready, set the status to "Done". This will trigger a refund in Moll
 You should be able to see it immediately either in the Mollie Dashboard or in the Mollie Refund Manager from within your
 Shopware Administration.
 
+Don't forget, you can cancel pending refunds within 2 hours.
+This is also automated, so if you change the status of the return to "cancelled" this will also trigger a cancellation inside Mollie.
+However, we recommend reviewing the pending refund in the Mollie Dashboard or within the Mollie Refund Manager in the Administration.
