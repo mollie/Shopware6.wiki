@@ -1,27 +1,26 @@
 - [Overview](#overview)
 - [1. Refund Manager](#1-refund-manager)
-  * [Starting Refunds](#starting-refunds)
-    + [Full Refund](#full-refund)
-    + [Refund Partial Amount](#refund-partial-amount)
-    + [Refund with Items/Stock](#refund-with-items-stock)
-    + [Refund with Promotions](#refund-with-promotions)
-  * [Managing Refunds](#managing-refunds)
-  * [Flow Builder Support](#flow-builder-support)
-  * [Stock Reset](#stock-reset)
-    + [3rd Party Integration](#3rd-party-integration)
-  * [Additional Features](#additional-features)
-    + [Focus Color in Editing Matrix](#focus-color-in-editing-matrix)
-    + [Rounding Checks](#rounding-checks)
+    * [Starting Refunds](#starting-refunds)
+        + [Full Refund](#full-refund)
+        + [Refund Partial Amount](#refund-partial-amount)
+        + [Refund with Items/Stock](#refund-with-items-stock)
+        + [Refund with Promotions](#refund-with-promotions)
+    * [Managing Refunds](#managing-refunds)
+    * [Flow Builder Support](#flow-builder-support)
+    * [Stock Reset](#stock-reset)
+        + [3rd Party Integration](#3rd-party-integration)
+    * [Additional Features](#additional-features)
+        + [Focus Color in Editing Matrix](#focus-color-in-editing-matrix)
+        + [Rounding Checks](#rounding-checks)
 - [2. Shopware API](#2-shopware-api)
-  * [Operational](#operational)
-    + [Full Refund](#full-refund-1)
-    + [Partial Refund](#partial-refund)
-  * [Technical](#technical)
-    + [Get Refund Data (Refund Manager)](#get-refund-data--refund-manager-)
-    + [Start Refund (Refund Manager)](#start-refund--refund-manager-)
+    * [Operational](#operational)
+        + [Full Refund](#full-refund-1)
+        + [Partial Refund](#partial-refund)
+    * [Technical](#technical)
+        + [Get Refund Data (Refund Manager)](#get-refund-data--refund-manager-)
+        + [Start Refund (Refund Manager)](#start-refund--refund-manager-)
 - [3. Flow Builder](#3-flow-builder)
-
-
+- [4. Shopware Return Management ](#4-shopware-return-management)
 
 ## Overview
 
@@ -34,7 +33,6 @@ Please keep in mind, when starting a refund in Mollie, it takes about 2 hours be
 Until then, you can still cancel a pending refund.
 The order itself is still "paid" in that period.
 
-
 ## 1. Refund Manager
 
 Since version 2.2, the plugin contains a full Refund Manager.
@@ -44,7 +42,7 @@ While the actual Refund Manager is a module within the Shopware Administration, 
 a core concept and service inside the plugin, that is also used by the Flow Builder and when refunding using the plugin API.
 
 The basic idea is, to offer a simple API with meaningful data, that leads to a full refund workflow.
-It contains the financial refund through Mollie, an optional reset of the available product stock, and also the start of Flow Builder events. 
+It contains the financial refund through Mollie, an optional reset of the available product stock, and also the start of Flow Builder events.
 To offer everyone a good experience right from within Shopware, we've created the matching Administration module,
 which can be used, but is not the only way for the refund process.
 
@@ -88,7 +86,7 @@ Let's start with a few refunds.
 If you just want to refund the full order, then we have a separate button for this.
 This will collect all items and mark every item as refunded in Mollie.
 
-> Please keep in mind, it will not reset the stock. 
+> Please keep in mind, it will not reset the stock.
 > Resetting the stock needs explicit information provided by you (described later).
 
 With this refund, and with all other refunds, you can also provide a custom bank/card statement description as well as an internal description,
@@ -99,8 +97,8 @@ After your refund has been created, it will be displayed as PENDING in the list 
 
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/refund/refund-full.png"/>
 
-
 #### Refund Partial Amount
+
 If you only want to refund a custom amount, then simply enter any valid amount in the corresponding field.
 You can also add a description for your refund.
 
@@ -110,6 +108,7 @@ Once ready and verified, simply click on the refund button to start your custom 
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/refund/refund-partial.png"/>
 
 #### Refund with Items/Stock
+
 If you need more than just a simple amount refund, then our Refund Manager allows you to also specify the quantity to be refunded.
 This helps you to identify what has already been refunded, and for what price it has been refunded.
 
@@ -131,8 +130,8 @@ E.g. if your customer sends back 2 pieces of your product, but only 1 can be sol
 
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/refund/refund-items.png"/>
 
-
 #### Refund with Promotions
+
 Promotions in Shopware 6 are implemented as separate line items.
 This is also the way how they will be sent to Mollie.
 
@@ -160,7 +159,6 @@ Once your editing matrix is prepared, simply check your final refund amount, add
 
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/refund/refund-promotions.png"/>
 
-
 ### Managing Refunds
 
 The existing refunds are visible in the bottom list of the Refund Manager.
@@ -181,9 +179,8 @@ If you want to cancel a pending refund, just use the button for it inside the co
 
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/refund/refund-cancel.png"/>
 
-
-
 ### Flow Builder Support
+
 The refund process, if processed by Mollie, takes around 2 hours. Until then, the refund is still "pending".
 This means the only way to know that a refund is correctly done, is to hook into the webhooks that tell Shopware
 that the status is either "refunded" or "partially refunded".
@@ -199,7 +196,6 @@ This will also be called from the API or from the Flow Builder "Refund Action".
 
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/refund/flowbuilder-refund-started.png" width="600px"/>
 
-
 ### Stock Reset
 
 The Refund Manager has a built-in stock management which automatically increases the available stock
@@ -207,6 +203,7 @@ for a product, if requested.
 The default implementation is working like the Shopware one, and increases the values based on SQL statements.
 
 #### 3rd Party Integration
+
 If you are a plugin or partner who is in charge of handling the stock for the shop, then Mollie offers you an easy
 to use `StockManagementInterface`.
 You can simply decorate the original Mollie stock manager, and replace it with your custom logic.
@@ -214,13 +211,12 @@ The interface is designed to give you everything you need to identify the item a
 
 Mollie will call the stock manager only as final step if the refund process worked without an error.
 
-
-
 ### Additional Features
 
 #### Focus Color in Editing Matrix
+
 You might recognize a yellow background color appearing in your text fields within the editing matrix.
-This is the "Focus Color". 
+This is the "Focus Color".
 When you start with your first input in a line, that field is highlighted, because your focus was on that.
 The color helps you when you have a longer list and want to see what items are refunded based on a quantity
 and what items might be refunded because you are refunding "money".
@@ -230,8 +226,8 @@ The focus color can be reset by either resetting the whole form, or a single lin
 
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/refund/focus-color.png" width="600px"/>
 
-
 #### Rounding Checks
+
 With all the combinations, it can just happen that rounding errors occur.
 This could however mean, that the refund amount is e.g. off by 1 cent. And you probably don't want to forget a single cent right?
 If the difference to the remaining amount is 5 cent, then a "fix" button will be visible.
@@ -239,8 +235,6 @@ This one tells you that there is a slight difference, and allows you to easily a
 
 
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/refund/fix-diff-btn.png" width="600px"/>
-
-
 
 ## 2. Shopware API
 
@@ -259,9 +253,10 @@ These are also used in our Shopware Administration modules.
 
 > FOR FULL SAMPLES, PLEASE SEE OUR SWAGGER PROJECT IN THE PLUGIN REPOSITORY!
 
-### Operational 
+### Operational
 
 #### Full Refund
+
 Use this URL and provide the Shopware order number to start a full refund of your order.
 You can also add a custom description, so you know what this refund was all about.
 
@@ -274,6 +269,7 @@ You can also add a custom description, so you know what this refund was all abou
 ```
 
 #### Partial Refund
+
 Use this URL and provide the Shopware order number as well as a custom amount for the partial refund.
 The custom description parameter is also available here.
 
@@ -285,17 +281,17 @@ The custom description parameter is also available here.
 /api/mollie/refund/order?number=(swOrderNumber)&amount=(amount)&description=(description)
 ```
 
-
-
 ### Technical
 
 #### Get Refund Data (Refund Manager)
+
 You can request the current aggregated refund data of a specific order.
 This is the request that is also used for the Refund Manager in the Administration.
 
 ```ruby 
 POST /api/_action/mollie/refund-manager/data
 ```
+
 Use this JSON request body.
 
 ```ruby 
@@ -391,6 +387,7 @@ This is a sample response with prepared data from the Refund Manager
 ```
 
 #### Start Refund (Refund Manager)
+
 If you want to use the refund manager as service, and start to refund quantities, or even reset the stock,
 then simply use this API endpoint for this.
 
@@ -422,8 +419,6 @@ If you skip the amount and the items, then a full refund will be created for the
 
 If you provide an amount, but no items, then a refund based only on a custom amount will be done without any items.
 
-
-
 ## 3. Flow Builder
 
 The Mollie plugin offers a separate action for the Shopware Flow Builder.
@@ -438,4 +433,23 @@ automations that might interfere with this action.
 That's it :)
 
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/refund/flowbuilder-action.png" width="600px"/>
+
+## 4. Shopware Return Management
+
+The Mollie plugin is compatible with the official Shopware Return Management of the Commercial plugin.
+However, because of limitations when it comes to flexibility, we recommend using the Mollie Refund Manager instead.
+
+Start by opening an order in the Shopware Administration.
+Select the items you want to return and then click on "Return products".
+
+<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/refund/commercial-select-items.png" width="600px"/>
+
+Now fill in the form and create a new return.
+Once this is done, you still have the option to adjust your items.
+
+<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/refund/commercial-return.png" width="600px"/>
+
+When you are ready, set the status to "Done". This will trigger a refund in Mollie.
+You should be able to see it immediately either in the Mollie Dashboard or in the Mollie Refund Manager from within your
+Shopware Administration.
 
