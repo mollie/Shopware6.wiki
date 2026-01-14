@@ -43,7 +43,6 @@ Here we will guide you through the need to knows about the plugin for Shopware 6
 - [Credit Card](Credit-Card)
 - [EPS](EPS)
 - [Giftcard](Giftcard)
-- [Giropay](Giropay)
 - [iDEAL](iDEAL)
 - [iDEAL in3](IN3)
 - [KBC / CBC](KBC-CBC)
@@ -52,7 +51,6 @@ Here we will guide you through the need to knows about the plugin for Shopware 6
 - [Multibanco](Multibanco)
 - [My Bank](My-Bank)
 - [Pay by Bank](Pay-by-Bank)
-- [Payconiq](Payconiq)
 - [Paysafecard](Paysafecard)
 - [PayPal](PayPal)
 - [Paypal Express](PayPal-express)
@@ -67,9 +65,11 @@ Here we will guide you through the need to knows about the plugin for Shopware 6
 - [Voucher](Voucher)
 
 ### Deprecated
+- [Giropay](Giropay)
 - [Klarna Pay Later](Klarna-Pay-Later)
 - [Klarna Pay Now](Klarna-Pay-Now)
 - [Klarna Slice It](Klarna-Slice-It)
+- [Payconiq](Payconiq)
 - [SOFORT](SOFORT)
 
 ### Not yet available

@@ -44,7 +44,6 @@ Mollie Plugin
 - [Credit Card](Credit-Card)
 - [EPS](EPS)
 - [Giftcard](Giftcard)
-- [Giropay](Giropay)
 - [iDEAL](iDEAL)
 - [iDEAL in3](IN3)
 - [KBC / CBC](KBC-CBC)
@@ -53,7 +52,6 @@ Mollie Plugin
 - [Multibanco](Multibanco)
 - [My Bank](My-Bank)
 - [Pay by Bank](Pay-by-Bank)
-- [Payconiq](Payconiq)
 - [Paysafecard](Paysafecard)
 - [PayPal](PayPal)
 - [Paypal Express](PayPal-express)
@@ -67,10 +65,12 @@ Mollie Plugin
 - [TWINT](TWINT)
 - [Voucher](Voucher)
 
-### Deprecated 
+### Deprecated
+- [Giropay](Giropay)
 - [Klarna Pay Later](Klarna-Pay-Later)
 - [Klarna Pay Now](Klarna-Pay-Now)
 - [Klarna Slice It](Klarna-Slice-It)
+- [Payconiq](Payconiq)
 - [SOFORT](SOFORT)
 
 ### Not yet available
