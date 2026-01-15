@@ -91,28 +91,28 @@ Please read our separate guide on this:  [Subscription Development](Dev-Subscrip
 
 #### 4. Use Dev-Fixtures
 
-We have provided a couple of development fixtures for you.
+
+We have provided a couple of test fixtures for you.
 This is fully optional, but helps if you want to get started in a fast way.
-It though requires this plugin to be installed as well: https://github.com/basecom/FixturesPlugin
 
 Once ready, just run this command to install all fixtures, or a handful of them.
-Please note, you need the development dependencies to be installed first.
 
 ```ruby 
-make dev
-make fixtures
-```
+# Install all fixtures like products, categories and assign all payment methods to the storefront
+php bin/console mollie:fixtures:install  
 
-Congratulations, you should now see all kinds of products in your Shopware shop.
+# Uninstall the fixtures again
+php bin/console mollie:fixtures:uninstall
+```
 
 If you only want to install a few of the fixtures, feel free to use these commands directly
 
 ```ruby 
-# activates and assigns payment methods for your Sales Channels
-php bin/console fixture:load:group mollie-setup
+# activates and assigns payment methods for your Sales Channels 
+php bin/console mollie:fixtures:install --setup
 
-# Installs demo data such as categories, products and users
-php bin/console fixture:load:group mollie-demodata
+# Installs demo data such as categories, products and users 
+php bin/console mollie:fixtures:install --data
 ```
 
 #### 5. Swagger for Storefront and Headless
