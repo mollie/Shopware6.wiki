@@ -80,6 +80,8 @@ Please see our [Commands](Commands) page for more.
 The Apple Pay sheet will automatically consider and display available shipping methods and costs for the customer.
 So you can just stick with the default behaviour of Shopware when configuring your shipments.
 
+We also support configurations where shipping is not allowed inside certain countries.
+This can be configured inside the Country settings in the Administration.
 
 #### Currencies
 The Apple Pay sheet will automatically show the currency of your current shop.
