@@ -129,4 +129,4 @@ You should be able to start using the Shopware API within 2 minutes if you alrea
 
 #### 6. Storefront Artifacts
 
-If you want to use the Shopware default Javascript artifacts, please see this page: [Development Artifacs](Dev-Artifacts)
+If you want to use the Shopware default Javascript artifacts, please see this page: [Development Artifacts](Dev-Artifacts)

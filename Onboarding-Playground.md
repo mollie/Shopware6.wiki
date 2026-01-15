@@ -38,6 +38,8 @@ Download and Install Docker: https://www.docker.com/products/docker-desktop
 
 Please also make sure that it's started
 
+For MACs we recommend Orbstack: https://orbstack.dev
+
 ### 3. Prepare local Domain (only first time)
 
 Mollie doesn't allow that payments are made from "http://localhost". So instead of **localhost** we need
@@ -77,7 +79,7 @@ The available dockware images can be found at: https://dockware.io/images
 The first time, the image is downloaded, which might take a bit, but then its usually started in 5 seconds.
 
 ```bash 
-docker run --rm --name shopware -p 80:80 -p 443:443 -p 3306:3306 -d dockware/dev:6.4.16.1
+docker run --rm --name shopware -p 80:80 -p 443:443 -p 3306:3306 -d dockware/shopware:6.7.6.0
 ```
 
 With this command, you should see if the container is running.
