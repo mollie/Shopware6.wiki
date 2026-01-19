@@ -196,9 +196,9 @@ This cancels the current subscription, skips 1 interval, and creates a new subsc
 
 At the moment, only the "skip once" feature is possible.
 
-### Skip subsription renewal if payment fails
+### Skip subscription renewal if payment fails
 
-Usually every new renwal attempt on the Mollie subscription side, creates a new order in Shopware. This also means, that failed payments also lead to new orders.
+Usually every new renewal attempt on the Mollie subscription side, creates a new order in Shopware. This also means, that failed payments also lead to new orders.
 
 In this case, your customers can easily complete the payment in their Shopware account.
 
@@ -207,7 +207,7 @@ If you do not want to use that approach, you can avoid new orders being created 
 ### Latest Notice Period before renewal
 
 Set a notice period to restrict cancellations of subscriptions within a few days before the actual renewal.
-It can be used to avoid that a subscription is cancelled, while you already prepare the shipping and other things that might be required.
+It can be used to avoid that a subscription is cancelled, while you are already prepare the shipping and other things that might be required.
 This depends on your terms of conditions and should not be configured without it!
 
 An example:
