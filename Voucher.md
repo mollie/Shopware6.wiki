@@ -65,6 +65,9 @@ This will bring up the voucher configuration for the product.
 
 Select the one that fits best and click on "save".
 
+> **Since 5.x:** A product can be assigned to **multiple voucher categories** at once
+> (e.g. ECO and MEAL), instead of only a single category.
+
 
 [<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/voucher/admin.png">]()
 

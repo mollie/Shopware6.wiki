@@ -10,6 +10,18 @@ Whether you are just starting out as a merchant, agency, tester or developer, or
 
 Please use the sidebar to navigate through the documentation.
 
+## Requirements
+
+| Requirement | Minimum version |
+|-------------|-----------------|
+| PHP         | 8.2             |
+| Shopware    | 6.5.8.x         |
+
+> **Since 5.x:** The plugin uses the Mollie **Payments API** (previously the Orders API).
+> As a result, some behaviour, routes and developer events have changed. If you are
+> upgrading from a 4.x version, please review the [changelog](https://github.com/mollie/Shopware6/releases)
+> and the updated pages in this Wiki.
+
 Are we missing something here? Or did you find anything outdated?
 Let us know by creating an issue on Github.
 

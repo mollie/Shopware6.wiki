@@ -55,6 +55,10 @@ which can be used, but is not the only way for the refund process.
 
 The Refund Manager can be found in the `Mollie` section within the order in the Shopware Administration.
 
+> **Since 5.x:** The Mollie actions (refunds, shipments, ...) now live in a dedicated
+> **Mollie tab** in the order detail view. In earlier versions they were shown directly
+> when opening an order.
+
 <img width="976" height="252" alt="image" src="https://github.com/user-attachments/assets/0da38696-1f9b-4889-9c90-53a1132c5082" />
 
 

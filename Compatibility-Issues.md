@@ -1,6 +1,18 @@
 We try our best to provide a great experience with the plugin.
-Here is a list about known compatibility issues with other plugins and the final result.
 
+## Requirements
+
+Make sure your environment meets the minimum requirements before installing or updating:
+
+| Requirement | Minimum version |
+|-------------|-----------------|
+| PHP         | 8.2             |
+| Shopware    | 6.5.8.x         |
+
+## Known compatibility issues
+
+Below is a historical list of compatibility issues with other plugins and their final
+result. The version numbers refer to older plugin releases and are kept for reference.
 
 | Plugin                                                             | Description                                                                                                                                                                                                                                                 | Solution                       |
 |--------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------|

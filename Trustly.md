@@ -4,6 +4,10 @@
 
 
 
+> ⚠️ **Deprecated (since 5.x):** Trustly is deprecated and will **not** be activated after
+> an update. If you no longer use it, please deactivate the payment method and remove it
+> from your Sales Channels.
+
 A global leader in Open Banking, the Trustly payment method is an account-to-account payment platform that lets consumers pay businesses directly from their bank accounts. It’s a fast, secure payment method that benefits both businesses and consumers.
 
 [More details](https://www.mollie.com/gb/payments/trustly)

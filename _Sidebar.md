@@ -39,6 +39,7 @@ Mollie Plugin
 - [Bancontact](Bancontact)
 - [Belfius](Belfius)
 - [Billie](Billie)
+- [Billink](Billink)
 - [Bizum](Bizum)
 - [Blik](Blik)
 - [Credit Card](Credit-Card)
@@ -49,6 +50,7 @@ Mollie Plugin
 - [KBC / CBC](KBC-CBC)
 - [Klarna One](Klarna-One)
 - [MB Way](MB-Way)
+- [MobilePay](MobilePay)
 - [Multibanco](Multibanco)
 - [My Bank](My-Bank)
 - [Pay by Bank](Pay-by-Bank)
@@ -61,9 +63,10 @@ Mollie Plugin
 - [Satispay](Satispay)
 - [Swish](Swish)
 - [SEPA Bank Transfer](SEPA-Bank-Transfer)
-- [Trustly](Trustly)
 - [TWINT](TWINT)
+- [Vipps](Vipps)
 - [Voucher](Voucher)
+- [Wero](Wero)
 
 ### Deprecated
 - [Giropay](Giropay)
@@ -72,6 +75,7 @@ Mollie Plugin
 - [Klarna Slice It](Klarna-Slice-It)
 - [Payconiq](Payconiq)
 - [SOFORT](SOFORT)
+- [Trustly](Trustly)
 
 ### Not yet available
 - Google Pay
@@ -82,6 +86,7 @@ Mollie Plugin
 - [Commands](Commands)
 - [Shipments](Shipments)
 - [Refunds](Refunds)
+- [Payment Links](Payment-Links)
 - [One-Click Payments](OneClick-Payments)
 - [Subscriptions](Subscription)
 - [Order State Automation](Order-state-automation)
@@ -96,7 +101,10 @@ Mollie Plugin
 - [Webhooks locally](Dev-Webhooks)
 - [Subscription Development](Dev-Subscriptions)
 - [Apple Pay Development](Dev-Apple-Pay)
-- [Events](Dev-Events)
+- [Events (Overview)](Dev-Events)
+  - [Payload Events](Dev-Events-Payload)
+  - [Lifecycle Events](Dev-Events-Lifecycle)
+  - [Flow Builder Events](Dev-Events-Flow-Builder)
 
 ## Help
 - [Troubleshooting](Troubleshooting)

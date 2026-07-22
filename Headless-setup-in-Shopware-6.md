@@ -71,6 +71,20 @@ If you want to set up a custom headless option, you basically only need our easy
 We tried our best to give you an amazing experience when developing a headless shop.
 Therefore we have integrated a full Swagger playground that also includes a separate document for our "Headless API".
 
+> **Changed in 5.x** – Some Store API / Admin API routes changed with the switch to the
+> Mollie Payments API. Please always use the **Swagger/OpenAPI** documentation as the
+> source of truth for the current paths, parameters and response structures. The most
+> important changes for headless integrations are:
+>
+> * **Express checkout (Apple Pay Direct):** the dedicated `add-product` route
+>   (`POST /store-api/mollie/applepay/add-product`) was **removed**. Use Shopware's native
+>   add-to-cart route (`POST /store-api/checkout/cart/line-item`) with
+>   `"isExpressCheckout": true` in the request body instead.
+> * **Credit card token:** provide `creditCardToken` directly in the checkout request body.
+>   The former separate URL for storing the token is no longer used.
+> * **Mandate ID / POS terminal ID:** provide `mandateId` and `terminalId` as body
+>   parameters in the checkout request. The former separate URLs are deprecated.
+
 Swagger allows you to interactively browse and use the API within a web application (in your browser).
 We have integrated an easy to use Docker setup for Swagger.
 You can find the project directly in the repository (https://github.com/mollie/Shopware6/tree/master/tests/Swagger).

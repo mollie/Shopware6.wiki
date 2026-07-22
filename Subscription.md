@@ -3,6 +3,7 @@
   * [Prepare Products](#prepare-products)
   * [The Checkout](#the-checkout)
   * [The Administration](#the-administration)
+    * [Customer Mollie tab (subscription overview)](#customer-mollie-tab-subscription-overview)
   * [The Storefront](#the-storefront)
     * [Update Payment Method](#update-payment-method)
   * [The renewal process](#the-renewal-process)
@@ -15,6 +16,7 @@
     * [Allow customers to skip running subscriptions](#allow-customers-to-skip-running-subscriptions)
     * [Skip subsription renewal if payment fails](#skip-subsription-renewal-if-payment-fails)
     * [Latest Notice Period before renewal](#latest-notice-period-before-renewal)
+    * [Price changes for running subscriptions](#price-changes-for-running-subscriptions)
     * [Subscription Indicator](#subscription-indicator)
     * [Rules](#rules)
 <!-- TOC -->
@@ -50,8 +52,11 @@ Save your product data and you are ready to sell your first subscription.
 
 > Please note, we need to support Shopware standard and headless as good as possible.
 > Therefore we defined that a product needs to be a type "subscription" so that it all works inside the core.
-> This does also mean that it cannot be sold as a one-time payment anymore. You need an additional product or a variant for this.
 > We're always happy to hear your feedback! We're here to improve this plugin!
+
+> **Since 5.2.0:** A subscription product can additionally be offered as a **one-time
+> purchase**. You can enable this directly in the product's Mollie tab, so you no longer
+> need a separate product or variant for a non-recurring sale.
 
 ## The Checkout
 
@@ -61,20 +66,20 @@ This is the list:
 
 * iDEAL
 * Credit Card
-* SOFORT
 * eps
 * Bancontact
 * Belfius
-* Giropay
 * PayPal
 
-As bank-based payment methods like SOFORT, iDeal, eps, etc. require consumer interaction, all subsequent payments will be done as SEPA Direct Debit payments. Only the first payment is created through an online authorization.
+As bank-based payment methods like iDEAL, eps, etc. require consumer interaction, all subsequent payments will be done as SEPA Direct Debit payments. Only the first payment is created through an online authorization.
 
-Also, mixed carts are not possible (subscription + non-subscription).
-This is because in combination with Shopware rules, it can happen that shipping costs and more would change when renewing the order the first time.
-Because, as you know, only the subscription item in the cart would be renewed, and it's just not possible to determine the correct amount that your
-customer would need to purchase on that level of details.
-And therefore we have chosen this way, so that it will always be renewed in the same way as the initial order has been done.
+> **Since 5.0.0 – Mixed carts are supported.** Customers can combine subscription products,
+> regular products and vouchers in a single order. Previously only a single subscription
+> product per order was allowed.
+>
+> Only the subscription item(s) are renewed automatically. The renewal order is created
+> based on the original subscription item, so please keep in mind that shipping costs and
+> rule-based changes always follow the initial subscription order.
 
 As soon as the customer has purchased the first subscription, there is nothing more than a simple order in Shopware.
 But as soon as a successful webhook is received from Mollie, the plugin will ask Mollie to finalize the subscription in the Mollie Dashboard.
@@ -100,6 +105,19 @@ The bottom of the detail page, shows a history for the current subscription.
 This helps you to identifiy everything that has been done with it.
 
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/subscription/admin-history.png" width="800px"/>
+
+### Customer Mollie tab (subscription overview)
+
+When you open a **customer** in the Shopware Administration, you will find a dedicated
+**Mollie** tab. It shows all subscriptions of that customer, fetched **directly from the
+Mollie API** (not only the local Shopware data).
+
+From here you can also **cancel** a customer's subscriptions. This is meant as a **repair
+mechanism**: if something goes out of sync or a subscription action fails, you have a
+direct way to manage the subscriptions at Mollie from within Shopware.
+
+> Mollie itself does not provide a subscription management in their dashboard, which is why
+> we added this overview in Shopware.
 
 ## The Storefront
 
@@ -213,6 +231,19 @@ This depends on your terms of conditions and should not be configured without it
 An example:
 If a subscription renews on Friday and you use "2", then it can be cancelled with latest Wednesday.
 Use "0" to always allow cancellations.
+
+### Price changes for running subscriptions
+
+> Available since 5.0.0.
+
+When the price of a subscription product changes, you can decide what happens to already
+running subscriptions. This is controlled in the plugin configuration via
+*"Behaviour when a subscription product price changes"*:
+
+* **Keep current price** – running subscriptions keep the price they were started with.
+* **Notify customer and migrate after notice period** – customers are notified about the
+  new price, and it is applied to their running subscription after the configured notice
+  period (*"Notice period before price update takes effect (days)"*).
 
 ### Subscription Indicator
 

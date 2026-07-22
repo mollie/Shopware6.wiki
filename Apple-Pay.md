@@ -12,11 +12,11 @@ Please note, that there are some minimum requirements to be able to use Apple Pa
 
 
 #### Browser Requirements
-There are some requirements for customers to use Apple Pay.
 
-They have to use a compatible browser (Safari) on a compatible MAC (or iOS device) that has a Apple Pay card available.
+> **Since 5.1.0:** Apple Pay is available in **all browsers**, not only Safari.
 
-You can test if Apple Pay is available for you by opening this page with your browser: https://applepaydemo.apple.com
+Customers need a device with an Apple Pay card set up. You can test whether Apple Pay is
+available for you by opening this page with your browser: https://applepaydemo.apple.com
 
 
 

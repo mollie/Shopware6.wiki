@@ -1,22 +1,37 @@
-The Mollie plugin provides a few events that you can use to customize the behaviour of
-specific parts in the payment flow on your own.
+# Events (Overview)
 
+The Mollie plugin dispatches a number of events that let you customize the behaviour of
+specific parts of the payment flow.
 
-- [Mollie Order Build Event](#mollie-order-build-event)
+> Please note: all customizations in this area mean that the plugin is no longer working
+> in a way that we have been able to fully test. In case of problems with the plugin, try
+> to remove your customizations before contacting support.
 
+Since the switch to the Mollie **Payments API** (plugin version 5.x), the available events
+have changed significantly. They are grouped into three categories:
 
-> Please note, all customizations in this area mean that the plugin is not 
-> working in a way that we have been able to fully test.
-> In case of problems with the plugin, try to remove your customizations before contacting the support.
+- **[Payload Events](Dev-Events-Payload)** – modify the request payload right before it is
+  sent to the Mollie API (payments, orders, payment links, refunds, subscriptions).
+- **[Lifecycle Events](Dev-Events-Lifecycle)** – react to steps in the payment and
+  subscription lifecycle (payment initialized/created/finalized, subscription
+  started/renewed/cancelled, shipments, ...).
+- **[Flow Builder Events](Dev-Events-Flow-Builder)** – business events that can be used as
+  triggers in the Shopware Flow Builder (payment status, webhooks, refunds, subscriptions).
 
+All events are plain PHP objects that you subscribe to via a standard Symfony
+`EventSubscriberInterface`.
 
+## Deprecated
 
-## Mollie Order Build Event
-This event is dispatched when the payload is being created for the request that is sent to Mollie.
-We allow the customization of a selected list of parameters that you can adjust.
-If you want to update the metadata of the Mollie order, here is an example how to do this.
+### MollieOrderBuildEvent
 
-```php 
+> ⚠️ **Deprecated.** This event belonged to the old Mollie **Orders API** and is no longer
+> dispatched since the plugin switched to the Payments API (5.x).
+
+Previously this event was dispatched when the payload for the Mollie order request was
+built and allowed adjusting a selected list of parameters (e.g. the metadata):
+
+```php
 public static function getSubscribedEvents()
 {
     return [
@@ -26,10 +41,9 @@ public static function getSubscribedEvents()
 
 public function onMollieOrderBuild(MollieOrderBuildEvent $event)
 {
-    $metadata = [
-        'custom' => 'my-data',
-    ];
-
-    $event->setMetadata($metadata);
+    $event->setMetadata(['custom' => 'my-data']);
 }
 ```
+
+To modify a payload today, use the corresponding **[Payload Event](Dev-Events-Payload)**
+instead (e.g. `ModifyCreatePaymentPayloadEvent` / `ModifyCreateOrderPayloadEvent`).
