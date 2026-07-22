@@ -5,10 +5,17 @@
 
 Mollie allows you to quickly and easily receive payments through PayPal. It only takes 10 minutes to start accepting payments through PayPal and there are no hidden fees involved, you only pay per successful transaction.
 
-## Configuration
-Paypal Express is currently in BETA Testing. If you wish to use the Payment Method, please contact your Partner Manager to get access to the payment method.
+> ⚠️ **Beta – not officially released yet.** PayPal Express is currently in beta and is not
+> enabled by default. If you would like to use it, please **contact Mollie to have it
+> activated** for your account. Mollie will provide the instructions on how to enable the
+> payment method.
 
-Please verify that the payment method is enabled within your Mollie Dashboard. And follow the instructions given by Mollie.
+## Configuration
+
+PayPal Express is currently in beta. To use it, please contact Mollie for activation.
+
+Once activated, please verify that the payment method is enabled within your Mollie
+Dashboard and follow the instructions given by Mollie.
 
 ## Workflow
 

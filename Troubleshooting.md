@@ -98,7 +98,7 @@ The PayPal API was changed, and as a result, you need to reconnect your PayPal a
 
 ### 3.3 PayPal Express Not Shown in Shopware
 
-PayPal Express is currently in Beta. If you would like to try it out in your shop, please contact Mollie support, who will provide a guide on how to enable the payment method.
+PayPal Express is currently in beta and not enabled by default. If you would like to use it in your shop, please contact Mollie for activation. Mollie will provide a guide on how to enable the payment method.
 
 ### 3.4 Google Pay Not Visible in Shopware but Visible in Mollie Dashboard
 
