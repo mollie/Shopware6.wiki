@@ -10,6 +10,11 @@
 
 ## Overview
 
+> ⚠️ **Tracking information is no longer available (since 5.x / Payments API).** With the
+> switch to the Mollie Payments API, Mollie no longer supports shipment tracking
+> information. Shipments still work, but any tracking data (carrier, code, URL) is no longer
+> sent to or shown by Mollie. See [Tracking Information](#tracking-information) below.
+
 Mollie allows you to keep track of your shipments if you also create orders in Mollie.
 If you work with payments by Klarna, such as "Pay Later" or "Slice It", shipping is required to get your money from Klarna.
 
@@ -78,6 +83,10 @@ This is a perfect combination if you have automatic processes or other tools tha
 
 Mollie uses the Shopware 6 API.
 This means that the credentials and tokens for the Shopware API are required to trigger these actions.
+
+> **Note (since 5.x):** The `trackingCarrier`, `trackingCode` and `trackingUrl` fields in
+> the examples below are still accepted for backwards compatibility, but they no longer
+> have any effect, since the Mollie Payments API no longer supports shipment tracking.
 
 
 ### Full Shipment
@@ -157,6 +166,11 @@ That's it :)
 
 
 ## Tracking Information
+
+> ⚠️ **No longer available since 5.x (Payments API).** Mollie removed shipment tracking
+> from the Payments API, so tracking information is no longer transmitted to Mollie. The
+> shipment itself still works. The section below is kept for historical reference and
+> applies to older plugin versions using the Orders API.
 
 The Mollie plugin allows you to send additional tracking information to Mollie.
 

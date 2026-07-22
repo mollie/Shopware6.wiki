@@ -60,6 +60,9 @@ Dispatched when an order is shipped. You can adjust the shipped items and tracki
 | Getter | `getTransactionId(): string`, `getShippingItems(): ShippingItemCollection`, `getTracking(): ?Tracking`, `getContext(): Context` |
 | Setter | `setShippingItems(ShippingItemCollection $items): void`, `setTracking(?Tracking $tracking): void` |
 
+> The tracking accessors still exist, but note that Mollie's Payments API no longer supports
+> shipment tracking (since 5.x), so tracking data is not transmitted to Mollie anymore.
+
 ### CancelItemEvent
 
 Dispatched when items of an order are cancelled.
