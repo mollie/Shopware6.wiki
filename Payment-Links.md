@@ -41,6 +41,6 @@ The behaviour of payment links can be influenced in the plugin configuration:
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| Allow payment method selection for payment links | OFF | If enabled, the customer can choose from all available payment methods on the Mollie page instead of paying with a preselected method. |
+| Allow payment method selection for payment links | OFF | If enabled, the customer can choose the payment method themselves. Only the methods that would also be available in the normal checkout are offered (not every Mollie method). |
 
 See [Plugin Configuration](Plugin-configuration) for details.
