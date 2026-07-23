@@ -7,6 +7,7 @@ Let us know if anything is missing!
     * [1.2 Order is refunded but stays paid](#12-order-is-refunded-but-stays-paid)
     * [1.3 Order Status not updated in Shopware](#13-order-status-not-updated-in-shopware)
     * [1.4 Why is there a status "open" in the order transition?](#14-why-is-there-a-status-open-in-the-order-transition)
+    * [1.5 Mollie Tab Cannot Be Opened for Old Orders After Update to 5.2.0](#15-mollie-tab-cannot-be-opened-for-old-orders-after-update-to-520)
   * [2. Payment Status](#2-payment-status)
     * [2.1 Payment Status Set Twice](#21-payment-status-set-twice)
   * [3. Payment Methods](#3-payment-methods)
@@ -71,6 +72,56 @@ So it's not possible to transition something from "Done" to "In Progress". This 
 In order to allow you a smooth configuration of your target states, the Mollie plugin handles those "helping transitions" autoamtically for you
 so that you don't have to do anything.
 The only misleading downside is, that its "open" before the expected "status" in those scenarios.
+
+### 1.5 Mollie Tab Cannot Be Opened for Old Orders After Update to 5.2.0
+
+Plugin version 5.2.0 shipped a migration that could corrupt the order custom fields. As a
+result, the **Mollie tab** of orders created before the update cannot be opened in the
+Administration anymore.
+
+This only affects shops that **updated to** version 5.2.0. If a shop installs version 5.3.0
+(or newer) directly, without ever running 5.2.0, the error does not occur.
+
+To repair the affected orders, run the following SQL statement directly on your database. It
+restores the `order_id`, `payment_id` and `third_party_payment_id` values on the order from the
+matching order transaction:
+
+```sql
+UPDATE `order` o
+  INNER JOIN (
+      SELECT ot.order_id, ot.order_version_id, ot.custom_fields
+      FROM `order_transaction` ot
+      INNER JOIN (
+          SELECT order_id, order_version_id, MAX(created_at) AS max_created
+          FROM `order_transaction`
+          WHERE JSON_UNQUOTE(JSON_EXTRACT(custom_fields, '$.mollie_payments.order_id')) LIKE 'ord\_%'
+          GROUP BY order_id, order_version_id
+      ) latest
+          ON  latest.order_id         = ot.order_id
+          AND latest.order_version_id = ot.order_version_id
+          AND latest.max_created      = ot.created_at
+  ) t
+      ON  t.order_id         = o.id
+      AND t.order_version_id = o.version_id
+  SET o.custom_fields = JSON_SET(
+          o.custom_fields,
+          '$.mollie_payments.order_id',
+          JSON_UNQUOTE(JSON_EXTRACT(t.custom_fields, '$.mollie_payments.order_id')),
+          '$.mollie_payments.payment_id',
+          JSON_UNQUOTE(JSON_EXTRACT(t.custom_fields, '$.mollie_payments.payment_id')),
+          '$.mollie_payments.third_party_payment_id',
+          JSON_UNQUOTE(JSON_EXTRACT(t.custom_fields, '$.mollie_payments.third_party_payment_id'))
+      )
+  WHERE (
+          JSON_EXTRACT(o.custom_fields, '$.mollie_payments.order_id') IS NULL
+       OR JSON_UNQUOTE(JSON_EXTRACT(o.custom_fields, '$.mollie_payments.order_id')) = ''
+    );
+```
+
+After running the statement, the Mollie tab of the affected orders can be opened again.
+
+> Attention: Always create a database backup before running SQL statements manually, and test
+> them in a staging environment first before applying them to a production shop.
 
 ## 2. Payment Status
 
