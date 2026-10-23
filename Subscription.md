@@ -81,6 +81,11 @@ As bank-based payment methods like iDEAL, eps, etc. require consumer interaction
 > based on the original subscription item, so please keep in mind that shipping costs and
 > rule-based changes always follow the initial subscription order.
 
+> **Since 5.0.0 – Promotion codes are supported.** Customers can use promotion codes
+> (discounts) in an order with subscription products. The discount is only applied to the
+> **first payment**. All following renewals are charged at the **regular price** of the
+> subscription product.
+
 As soon as the customer has purchased the first subscription, there is nothing more than a simple order in Shopware.
 But as soon as a successful webhook is received from Mollie, the plugin will ask Mollie to finalize the subscription in the Mollie Dashboard.
 This is the mandatory step to start the automatic renewal with the interval that you have configured.
@@ -165,11 +170,12 @@ You can see the "last reminded" date and time in the list of subscriptions in th
 
 ### E-Mail Templates (Renewal Reminder)
 
-E-Mails are usually sent as Business Events in Shopware, although this will soon be deprecated (Flow Builder does now exist).
+E-Mails are sent with the Shopware Flow Builder.
 We have prepared a custom email template for the "Mollie Subscription Reminder" use case for you.
 This exists in multiple languages and is already prepared with some nice samples and data that you can use.
 
-Just assign the matching event and configure your email template and it should already work.
+The plugin also installs the flow "Mollie Subscription Renewal Reminder", which sends this email template
+when the renewal reminder event is triggered. Just adjust the email template to your needs and it should already work.
 If it's not working, please check your email setup in Shopware, and also verify if the renewal event was triggered correctly in the plugin.
 
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/subscription/business-event.png" width="800px"/>

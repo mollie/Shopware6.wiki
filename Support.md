@@ -30,10 +30,19 @@ International customers are requested to use: [info@mollie.com](mailto:info@moll
 ##### Logs
 We may ask you to provide some Mollie logs of your Shopware system.
 You can find these in the folder `var/log` in your Shopware installation, next to the Shopware default logs, and logs of other plugins.
-The Mollie logs have a prefix "mollie_".
+The general Mollie logs have a prefix "mollie_".
+
+**Since 5.0** every order has its own log file:
+
+```
+var/log/mollie/order-<ordernumber>.log
+```
+
+If we ask you for the logs of a specific order, please send us this file.
+How long these files are kept can be configured in the [Logger](Plugin-configuration#Logger) section of the plugin configuration.
 
 If you want to get more insight on events and errors you might want to open
-your plugin configuration and enable the "Debug Mode" in the API Section.
+your plugin configuration and enable the "Debug Mode" in the Logger section.
 
 Please consider this will use more disk space.
 

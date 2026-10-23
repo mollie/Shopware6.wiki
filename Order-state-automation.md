@@ -1,5 +1,10 @@
 In the plugin configuration of Mollie Payments in Shopware 6, you will find a section called Order State Automation. This allows you to automatically set an order state based on a specific payment state.
 
+> This feature is meant for a **simple mapping of a payment status to an order status**.
+> For more complex workflows (e.g. conditions, several actions or different behaviour per
+> payment method), please use the Shopware [Flow Builder](Flow-Builder) instead and set
+> the order states you don't want to handle here to *Skip this status*.
+
 ### Order state with a paid transaction
 Here you can choose which state the order should get when the order has the payment state 'paid'. You can choose to skip the order state, in this case, the order state will not be set automatically by the MolliePayments plugin. You can also choose between Open, In Progress, Cancelled and Completed.
 

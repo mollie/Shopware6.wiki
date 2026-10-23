@@ -2,6 +2,9 @@
   <img src="https://www.mollie.com/external/icons/payment-methods/giropay.png"/>
 </p>
 
+> ⚠️ **Deprecated:** Giropay is discontinued. Since 4.9.1 it is no longer activated after an
+> update, and since 5.x it is no longer part of the plugin. Please deactivate the payment method
+> and remove it from your Sales Channels.
 
 Giropay is a popular bank transfer payment method in Germany. 
 It uses more than 1,500 German banks, which makes it a trusted payment method under German customers. 

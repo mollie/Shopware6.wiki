@@ -43,7 +43,9 @@ Please note, that there are some minimum requirements to be able to use Apple Pa
 * Your Shop needs to use SSL on all pages.
   Please make sure that your Sales Channels use HTTPS for their domains.
 
-* The Mollie plugin automatically downloads a domain verification file for Apple.
+* The Mollie plugin automatically downloads a domain verification file for Apple
+  as soon as you enable Apple Pay Direct in the plugin configuration
+  (see [Domain Verification File](#domain-verification-file)).
 
   This is located at:
 
@@ -56,7 +58,10 @@ Please note, that there are some minimum requirements to be able to use Apple Pa
 #### Browser Requirements
 There are some requirements for customers to use Apple Pay.
 
-They have to use a compatible browser (Safari) on a compatible MAC (or iOS device) that has an Apple Pay card available.
+They need a device that has an Apple Pay card available.
+
+> **Since 5.1.0:** Apple Pay is available in **all browsers**, not only Safari.
+> See [Apple Pay](Apple-Pay#browser-requirements).
 
 You can test if Apple Pay is available for you by opening this page with your browser: https://applepaydemo.apple.com
 
@@ -72,6 +77,12 @@ Please also verify that the payment method "Apple Pay" is enabled within your Mo
 To have Apple Pay Direct working properly, your server needs to have a downloaded domain verification file for Apple.
 This is all done automatically by the Mollie plugin.
 There should be a file existing in the folder `./public/.well-known/`. This file needs to be publicily available (for Apple).
+
+The file is downloaded when you **enable "Apple Pay Direct"** in the plugin configuration and save it.
+
+> **Changed in 5.0:** Before 5.0 the file was downloaded on every plugin installation and update.
+> Since 5.0 it is only downloaded when Apple Pay Direct is enabled. If you don't use Apple Pay Direct,
+> no file is downloaded to your server.
 
 If your file isn't existing, or if you might want to update it (in case Mollie changed it), you can use the available CLI command to do this.
 Please see our [Commands](Commands) page for more.
@@ -150,8 +161,9 @@ In this case, please contact the Mollie support, they can see what happens.
 #### Domain Validation not working
 If you get a weird problem about Apple not being able to verify your domain, then please make sure if the domain verification file
 is existing in the folder `./public/.well-known` and can be opened in your browser with HTTP Status Code 200.
-It will be automatically downloaded when installing the plugin, but you can also do this manually with the CLI command that downloads
-the latest file to your server.
+It will be automatically downloaded when enabling Apple Pay Direct in the plugin configuration
+(before 5.0: when installing or updating the plugin), but you can also do this manually with the CLI command that downloads
+the latest file to your server. This is also useful if the file got lost, e.g. after a deployment.
 
 Please see our [Commands](Commands) page for more.
 

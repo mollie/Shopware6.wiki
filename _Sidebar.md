@@ -45,7 +45,7 @@ Mollie Plugin
 - [Credit Card](Credit-Card)
 - [EPS](EPS)
 - [Giftcard](Giftcard)
-- [iDEAL](iDEAL)
+- [iDEAL / Wero](iDEAL)
 - [iDEAL in3](IN3)
 - [KBC / CBC](KBC-CBC)
 - [Klarna One](Klarna-One)
@@ -74,6 +74,7 @@ Mollie Plugin
 - [Klarna Pay Now](Klarna-Pay-Now)
 - [Klarna Slice It](Klarna-Slice-It)
 - [Payconiq](Payconiq)
+- [SEPA Direct Debit](SEPA-Direct-Debit)
 - [SOFORT](SOFORT)
 - [Trustly](Trustly)
 

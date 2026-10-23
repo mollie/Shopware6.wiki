@@ -3,6 +3,7 @@
 </p>
 
 > Attention, this payment method has been deprecated and is now available inside Klarna ONE!
+> Since 5.x this payment method is no longer part of the plugin. Please use [Klarna](Klarna-One) instead.
 
 Klarna is a flexible payment solution, which allows your customers various, flexible, ways to pay. With Mollie you can integrate Klarna: Slice it quickly and start processing payments right away. You only pay for successful transactions, no hidden fees involved.
 

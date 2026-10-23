@@ -8,6 +8,7 @@ Let us know if anything is missing!
     * [1.3 Order Status not updated in Shopware](#13-order-status-not-updated-in-shopware)
     * [1.4 Why is there a status "open" in the order transition?](#14-why-is-there-a-status-open-in-the-order-transition)
     * [1.5 Mollie Tab Cannot Be Opened for Old Orders After Update to 5.2.0](#15-mollie-tab-cannot-be-opened-for-old-orders-after-update-to-520)
+    * [1.6 Orders No Longer Visible in the Mollie Dashboard](#16-orders-no-longer-visible-in-the-mollie-dashboard)
   * [2. Payment Status](#2-payment-status)
     * [2.1 Payment Status Set Twice](#21-payment-status-set-twice)
   * [3. Payment Methods](#3-payment-methods)
@@ -58,8 +59,8 @@ You can open the transaction in the Mollie dashboard to see if a refund is in pr
 If you are wondering why the order or payment status of your order is not updated, then we might need more information from you when supporting you.
 Mollie should usually contact the Shopware shop about updates of a certain order.
 
-Please see your Mollie Dashboard, open your order and verify that a so called "Webhook" was successfully executed. You should see this in the right sidebar in the order details
-in the Mollie Dashboard. If it's not visible, please see the linked transaction in the Mollie Dashboard too.
+Please see your Mollie Dashboard, open the payment of your order and verify that a so called "Webhook" was successfully executed. You should see this in the details
+in the Mollie Dashboard. Since 5.x you find the payment under **Payments** (for orders of older plugin versions under **Orders**), see [1.6](#16-orders-no-longer-visible-in-the-mollie-dashboard).
 
 If it was successful, your order should have been updated in Shopware. In that case please open it in the Administration and see the status history section.
 Verify the dates and times of the transitions. Do they match the webhook? If you place the mouse above a timestamp, does it show a different system that executed a wrong transition?
@@ -123,6 +124,21 @@ After running the statement, the Mollie tab of the affected orders can be opened
 > Attention: Always create a database backup before running SQL statements manually, and test
 > them in a staging environment first before applying them to a production shop.
 
+### 1.6 Orders No Longer Visible in the Mollie Dashboard
+
+Since plugin version 5.x the plugin uses the Mollie **Payments API** instead of the **Orders API**.
+
+This means that new orders from Shopware no longer appear under **Orders** in the Mollie Dashboard.
+Instead, every Shopware transaction (payment attempt) of an order is linked to a **payment** in Mollie.
+You find them under **Payments** in the Mollie Dashboard.
+
+* Search for the Shopware order number (or your custom format, see "Custom format for Mollie order
+  numbers" in the [Plugin Configuration](Plugin-configuration#Payments)) to find the payment.
+* If a customer tries to pay an order several times, there is one Mollie payment per attempt.
+* The Mollie payment ID (`tr_...`) is shown in the Mollie tab of the order in the Administration.
+* Orders that were created with an older plugin version (before 5.x) remain under **Orders** in the
+  Mollie Dashboard and are still processed via the Orders API (shipments, refunds, ...).
+
 ## 2. Payment Status
 
 ### 2.1 Payment Status Set Twice
@@ -182,7 +198,7 @@ Currently, the customer must either cancel the transaction within the payment pr
 
 ### 3.8 SEPA Direct Debit Not Working
 
-SEPA Direct Debit was removed in version 3.2.0 and is no longer available.
+SEPA Direct Debit was removed in version 3.2.0 and is no longer available. See [SEPA Direct Debit](SEPA-Direct-Debit).
 
 ### 3.9 Klarna Pay Now, Pay Later, and Slice It Not Working
 

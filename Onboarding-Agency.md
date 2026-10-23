@@ -99,21 +99,24 @@ Once ready, just run this command to install all fixtures, or a handful of them.
 
 ```ruby 
 # Install all fixtures like products, categories and assign all payment methods to the storefront
-php bin/console mollie:fixtures:install  
+php bin/console mollie:fixtures:load
 
 # Uninstall the fixtures again
-php bin/console mollie:fixtures:uninstall
+php bin/console mollie:fixtures:load --uninstall
 ```
 
-If you only want to install a few of the fixtures, feel free to use these commands directly
+If you only want to install a group of the fixtures, pass the group as argument
 
 ```ruby 
 # activates and assigns payment methods for your Sales Channels 
-php bin/console mollie:fixtures:install --setup
+php bin/console mollie:fixtures:load setup
 
-# Installs demo data such as categories, products and users 
-php bin/console mollie:fixtures:install --data
+# Installs demo data such as categories, products, customers, vouchers and subscription products
+php bin/console mollie:fixtures:load data
 ```
+
+> **Changed in 5.x:** The former commands `mollie:fixtures:install` (with the options `--setup` / `--data`)
+> and `mollie:fixtures:uninstall` were replaced by `mollie:fixtures:load`. See [Commands](Commands).
 
 #### 5. Swagger for Storefront and Headless
 
@@ -129,4 +132,6 @@ You should be able to start using the Shopware API within 2 minutes if you alrea
 
 #### 6. Storefront Artifacts
 
-If you want to use the Shopware default Javascript artifacts, please see this page: [Development Artifacts](Dev-Artifacts)
+Since 5.0 the plugin uses the Shopware default Javascript build for the Storefront and Administration.
+If you install the plugin from the sources, please build the Javascript like for every other plugin.
+More information: [Development Artifacts](Dev-Artifacts)

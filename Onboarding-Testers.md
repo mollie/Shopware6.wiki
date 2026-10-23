@@ -43,21 +43,24 @@ Once ready, just run this command to install all fixtures, or a handful of them.
 
 ```ruby 
 # Install all fixtures like products, categories and assign all payment methods to the storefront
-php bin/console mollie:fixtures:install  
+php bin/console mollie:fixtures:load
 
 # Uninstall the fixtures again
-php bin/console mollie:fixtures:uninstall
+php bin/console mollie:fixtures:load --uninstall
 ```
 
-If you only want to install a few of the fixtures, feel free to use these commands directly
+If you only want to install a group of the fixtures, pass the group as argument
 
 ```ruby 
 # activates and assigns payment methods for your Sales Channels 
-php bin/console mollie:fixtures:install --setup
+php bin/console mollie:fixtures:load setup
 
-# Installs demo data such as categories, products and users 
-php bin/console mollie:fixtures:install --data
+# Installs demo data such as categories, products, customers, vouchers and subscription products
+php bin/console mollie:fixtures:load data
 ```
+
+> **Changed in 5.x:** The former commands `mollie:fixtures:install` (with the options `--setup` / `--data`)
+> and `mollie:fixtures:uninstall` were replaced by `mollie:fixtures:load`. See [Commands](Commands).
 
 ### 4. Receive Webhooks locally
 

@@ -52,20 +52,23 @@ Dispatched after a [payment link](Payment-Links) has been created.
 
 ### OrderShippedEvent
 
-Dispatched when an order is shipped. You can adjust the shipped items and tracking data.
+Dispatched after a shipment has been reported to Mollie and the delivery status in Shopware
+has been updated. The event contains the shipped items and the tracking data. It is meant
+for reacting to a shipment (e.g. notifying another system); changing the items in a
+listener has no effect on the shipment that was already sent to Mollie.
 
 | | |
 |--|--|
 | FQCN | `Mollie\Shopware\Component\Shipment\OrderShippedEvent` |
 | Getter | `getTransactionId(): string`, `getShippingItems(): ShippingItemCollection`, `getTracking(): ?Tracking`, `getContext(): Context` |
-| Setter | `setShippingItems(ShippingItemCollection $items): void`, `setTracking(?Tracking $tracking): void` |
 
-> The tracking accessors still exist, but note that Mollie's Payments API no longer supports
-> shipment tracking (since 5.x), so tracking data is not transmitted to Mollie anymore.
+> Tracking data is only transmitted to Mollie for orders that still use the Mollie Orders API
+> (e.g. orders placed before 5.x). For payments of the Payments API (since 5.x) Mollie does not
+> support shipment tracking, so the tracking data is only available in the event.
 
 ### CancelItemEvent
 
-Dispatched when items of an order are cancelled.
+Dispatched after line items of an order have been cancelled at Mollie.
 
 | | |
 |--|--|
@@ -83,26 +86,81 @@ Dispatched when a transaction from an older plugin version is repaired.
 
 ## Subscription lifecycle
 
-All subscription lifecycle events extend `SubscriptionActionEvent` and share the same
-accessors:
-`getSubscription(): SubscriptionEntity`, `getSubscriptionId(): string`,
-`getCustomer(): CustomerEntity`, `getCustomerId(): string`,
-`getSalesChannelId(): string`, `getContext(): Context`.
+All events are located in the namespace `Mollie\Shopware\Component\Subscription\Event`.
 
-They are located in the namespace `Mollie\Shopware\Component\Subscription\Event`:
+### SubscriptionActionEvent (base class)
 
-| Event | Fired when |
-|-------|------------|
-| `SubscriptionStartedEvent` | A new subscription is started. |
-| `SubscriptionRenewedEvent` | A subscription is renewed. |
-| `SubscriptionRemindedEvent` | A renewal reminder is sent. |
-| `SubscriptionCancelledEvent` | A subscription is cancelled. |
-| `SubscriptionEndedEvent` | A subscription ends (e.g. after the last repetition). |
-| `SubscriptionPausedEvent` | A subscription is paused. |
-| `SubscriptionResumedEvent` | A paused subscription is resumed. |
-| `SubscriptionSkippedEvent` | A subscription interval is skipped. |
-| `SubscriptionLineItemAddedEvent` | A line item is added to a subscription. |
-| `SubscriptionPriceChangeNoticeEvent` | A price-change notice is issued for a running subscription. |
+All subscription lifecycle events (except `SubscriptionLineItemAddedEvent`, see below)
+extend the abstract class `SubscriptionActionEvent`. They are regular Shopware business
+events, so they can be used as triggers in the [Flow Builder](Flow-Builder) and can send
+emails to the customer of the subscription.
 
-> These subscription events are also exposed as [Flow Builder Events](Dev-Events-Flow-Builder)
-> (business events named `mollie.subscription.*`).
+| | |
+|--|--|
+| FQCN | `Mollie\Shopware\Component\Subscription\Event\SubscriptionActionEvent` |
+| Getter | `getSubscription(): SubscriptionEntity`, `getSubscriptionId(): string`, `getCustomer(): CustomerEntity`, `getCustomerId(): string`, `getSalesChannelId(): string`, `getContext(): Context`, `getName(): string`, `getMailStruct(): MailRecipientStruct` |
+| Implements | `FlowEventAware`, `MailAware`, `CustomerAware`, `SalesChannelAware`, `SubscriptionAware` |
+| Flow / mail data | `subscription` (Mollie subscription entity), `customer` (customer entity) |
+| Mail recipient | the customer of the subscription |
+
+The event name (`getName()`) is `mollie.subscription.<segment>`:
+
+| Event | Event name | Fired when |
+|-------|------------|------------|
+| `SubscriptionStartedEvent` | `mollie.subscription.started` | A new subscription is started, after the first payment was confirmed by the webhook. |
+| `SubscriptionRenewedEvent` | `mollie.subscription.renewed` | A subscription is renewed (renewal webhook from Mollie). |
+| `SubscriptionEndedEvent` | `mollie.subscription.ended` | A subscription is completed at Mollie (e.g. after the last repetition). Dispatched right after `SubscriptionRenewedEvent`. |
+| `SubscriptionRemindedEvent` | `mollie.subscription.renewal_reminder` | A renewal reminder is due (scheduled task, see "Reminder period before renewal" in the [Plugin Configuration](Plugin-configuration#subscriptions)). |
+| `SubscriptionCancelledEvent` | `mollie.subscription.cancelled` | A subscription is cancelled (by the customer, the Store API or the Administration). |
+| `SubscriptionPausedEvent` | `mollie.subscription.paused` | A subscription is paused. |
+| `SubscriptionResumedEvent` | `mollie.subscription.resumed` | A paused subscription is resumed. |
+| `SubscriptionSkippedEvent` | `mollie.subscription.skipped` | An upcoming renewal is skipped. |
+| `SubscriptionPriceChangeNoticeEvent` | `mollie.subscription.priceChangeNotice` | The price of a subscription product changed and the customer is notified (only with "Notify customer and migrate after notice period", scheduled task). |
+
+> The plugin installs default flows with email templates for
+> `mollie.subscription.renewal_reminder` ("Mollie Subscription Renewal Reminder") and
+> `mollie.subscription.priceChangeNotice` ("Mollie Subscription Price Change Notice").
+
+Example subscriber:
+
+```php
+use Mollie\Shopware\Component\Subscription\Event\SubscriptionCancelledEvent;
+use Mollie\Shopware\Component\Subscription\Event\SubscriptionRenewedEvent;
+use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+
+class MySubscriptionSubscriber implements EventSubscriberInterface
+{
+    public static function getSubscribedEvents(): array
+    {
+        return [
+            SubscriptionRenewedEvent::class => 'onRenewed',
+            SubscriptionCancelledEvent::class => 'onCancelled',
+        ];
+    }
+
+    public function onRenewed(SubscriptionRenewedEvent $event): void
+    {
+        $subscription = $event->getSubscription();
+        $customer = $event->getCustomer();
+        // e.g. inform your ERP about the renewal
+    }
+
+    public function onCancelled(SubscriptionCancelledEvent $event): void
+    {
+        $subscriptionId = $event->getSubscriptionId();
+        // ...
+    }
+}
+```
+
+### SubscriptionLineItemAddedEvent
+
+Dispatched once per subscription line item **every time the cart is recalculated**.
+Useful for extensions that need to react to subscription products in the cart (e.g.
+additional surcharges, custom messages, analytics). This is **not** a business event and
+can not be used in the Flow Builder.
+
+| | |
+|--|--|
+| FQCN | `Mollie\Shopware\Component\Subscription\Event\SubscriptionLineItemAddedEvent` |
+| Getter | `getLineItem(): LineItem`, `getSalesChannelContext(): SalesChannelContext` |

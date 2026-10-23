@@ -4,6 +4,7 @@
 
 - [Overview](#overview)
 - [Requirements](#requirements)
+- [Available actions and triggers](#available-actions-and-triggers)
 - [Things to consider](#things-to-consider)
 - [Configuration](#configuration)
     - [Creating a new flow](#creating-a-new-flow)
@@ -16,8 +17,6 @@
 
 
 
-> This feature requires Shopware 6.4.6.0 or later
-
 ## Overview
 
 Shopware introduced the new Flow Builder in version 6.4.6.0.
@@ -28,9 +27,18 @@ Mollie is happy to fully support Flow Builder by providing different trigger eve
 
 ## Requirements
 
-Flow Builder requires Shopware 6.4.6.0 or later.
+Flow Builder is available in all Shopware versions supported by the plugin (Shopware 6.5.8 or later since plugin version 5.x).
 
-The plugin still works with older Shopware versions, but the Flow Builder integration is not possible there.
+## Available actions and triggers
+
+The plugin provides two Flow Builder **actions**:
+
+* **Ship Order (Mollie)** – ships the order through Mollie, see [Ship on Transition](#ship-on-transition).
+* **Refund Order (Mollie)** – starts a FULL refund in Mollie, see [Refund on Transition](#refund-on-transition).
+
+In addition, the plugin provides **trigger events**, e.g. for incoming webhooks
+(`Mollie / Webhook Received / ...`) or subscriptions. A full list of all trigger events
+is available on the developer page [Flow Builder Events](Dev-Events-Flow-Builder).
 
 ## Things to consider
 
@@ -56,7 +64,7 @@ Afterwards, head over to the tab "Flow". This is where we configure our actions.
 
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/flow-builder/add-trigger.png" width="300px"/>
 
-In our sample, we want to automatically ship the order, as soon as an order status transitions to "shipped". We start by using a trigger event for this: `State Enter / Order Delivery / State / Shipped`. Select this and you should see a new block with conditions and actions appearing.
+In our sample, we want to automatically ship the order, as soon as an order status transitions to "shipped". We start by using a trigger event for this: `State enter / Order delivery / State / Shipped`. Select this and you should see a new block with conditions and actions appearing.
 
 Depending on your business, you might want to add a condition that needs to be met, to start the shipping, once the transition is executed. In our case, we do not want to have a condition, but start to create our action.
 
@@ -104,11 +112,11 @@ Just use the Trigger `Mollie / Webhook Received / Status / Chargeback` in combin
 
 ### Ship on Transition
 
-If you want to automate the shipping process in Mollie, then you can simply use a trigger such as `State Enter / Order Delivery / State / Shipped`
+If you want to automate the shipping process in Mollie, then you can simply use a trigger such as `State enter / Order delivery / State / Shipped`
 and combine it with the Mollie "Ship Order" action. As soon as your order status transitions to "shipped", the plugin will automatically also ship through Mollie.
 
 ### Refund on Transition
 
 Processes for refunds vary from merchant to merchant. You can use the Mollie "Refund Order" action to automatically start a FULL refund based on a certain trigger event. 
 
-One idea would be to use the Trigger Event `State Enter / Order Transaction / State / Refunded` and combine it with the Mollie "Refund Order" action. If any system (Administration, API, ...) executes a transition, then the plugin will automatically create a FULL refund in Mollie.
+One idea would be to use the Trigger Event `State enter / Order transaction / State / Refunded` and combine it with the Mollie "Refund Order" action. If any system (Administration, API, ...) executes a transition, then the plugin will automatically create a FULL refund in Mollie.

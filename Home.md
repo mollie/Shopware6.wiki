@@ -18,6 +18,9 @@ Please use the sidebar to navigate through the documentation.
 | Shopware    | 6.5.8.x         |
 
 > **Since 5.x:** The plugin uses the Mollie **Payments API** (previously the Orders API).
+> New orders therefore no longer appear under **Orders** in the Mollie Dashboard. Instead, every
+> Shopware transaction is linked to a **payment** in Mollie, which you find under **Payments**
+> (see [Troubleshooting](Troubleshooting#16-orders-no-longer-visible-in-the-mollie-dashboard)).
 > As a result, some behaviour, routes and developer events have changed. If you are
 > upgrading from a 4.x version, please review the [changelog](https://github.com/mollie/Shopware6/releases)
 > and the updated pages in this Wiki.

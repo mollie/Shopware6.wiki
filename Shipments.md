@@ -6,6 +6,7 @@
   - [3. Shopware API](#3-shopware-api)
   - [4. Flow Builder](#4-flow-builder)
 - [Tracking Information](#Tracking-Information)
+- [Mollie tab of the order](#Mollie-tab-of-the-order)
 
 
 ## Overview
@@ -22,28 +23,55 @@ If you work with payments by Klarna, such as "Pay Later" or "Slice It", shipping
 As soon as you have a valid (authorized, paid, ...) order in Mollie, you can start to "ship" your items.
 This can be done in the Administration of Shopware.
 
+### When is a shipment needed?
+
+With the Payments API, a shipment captures the money of a payment that was only **authorized**
+(Mollie placed a hold on the amount). This is the case for payment methods with a manual capture,
+such as Klarna, Riverty or Billie.
+
+*(since 5.6.0)* For some payment methods you can decide yourself whether the money is collected
+directly at the checkout or only after the shipment. See
+[Authorization and capture](Plugin-configuration#Authorization-and-capture) in the plugin configuration.
+
+Payments that are collected directly (no manual capture) don't need a shipment.
+
+* *(since 5.7.0)* For such payments the "Ship through Mollie" button in the Mollie tab of the order is disabled.
+* *(since 5.7.0)* The [Automatic Shipping](#2-automatic-shipping) ignores payment methods that are not meant for shipments.
+* Orders that were created with an older plugin version (Orders API) can still be shipped.
+
+> *(since 5.4.0)* The description of a capture at Mollie contains the order number
+> instead of the list of shipped line items.
+
+> *(since 5.7.0)* If an order has several payments (e.g. the customer changed the payment method),
+> shipments, refunds and cancellations always use the most recently chosen payment,
+> even if an older payment is set back to "paid".
+
 
 ## Shipping an order
 
 ## 1. Administration
 
 To ship an order, open the Administration and navigate to the detail page of your order.
-We have prepared the `Mollie Actions` for you, that contain options to ship the order.
+Open the `Mollie` tab of the order. It lists the line items of the order, and next to every
+line item you find the Mollie actions in the context menu (`...`).
 
-> This feature is enabled, as long as the order has not yet been shipped. 
+> *Before 5.x* these actions were available in a "Mollie Actions" dropdown directly at the
+> line items of the order overview (`General` tab).
 
+> This feature is enabled, as long as the order has not yet been shipped.
+> *(since 5.7.0)* For payments without a manual capture, "Ship through Mollie" is disabled.
 
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipment/mollie-actions.png" width="600px"/>
 
 <hr />
 
-Just click on the `Mollie Actions` shipment or directly on the shipping of a specific `line item`.
+To ship a single line item, open the context menu (`...`) of the item in the `Items` list of the Mollie tab and click on `Ship through Mollie`.
 
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipment/mollie-item-actions.png" width="500px"/>
 
 <hr />
 
-This will bring up a dialog where you can enter the quantity to be shipped, along with additional tracking information.
+This will bring up a dialog where you can enter the quantity to be shipped.
 
 > You can read more about Tracking Information later on this page.
 
@@ -51,8 +79,8 @@ This will bring up a dialog where you can enter the quantity to be shipped, alon
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipment/ship-dialog.png" width="500px"/>
 
 <hr />
-You can also batch ship several Products in on order. 
-If you click on the "Ship through Mollie" button in the Mollie section of the order.
+You can also batch ship several products of an order.
+Just click on the "Ship through Mollie" button in the Mollie tab of the order.
 
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipment/batch_shippment_button.png" width="500px"/>
 
@@ -70,6 +98,9 @@ Your shipment in Mollie should automatically be created for you.
 
 > Please note, this will also work for transitions through the API or other parts of your Shopware system.
 
+> *(since 5.4.0)* The automatic shipment is only done for orders that were paid with Mollie.
+> *(since 5.7.0)* Payment methods that are not meant for shipments (no manual capture) are ignored.
+
 <img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipment/shipments_admin.png" width="500px"/>
 
 
@@ -83,6 +114,9 @@ This is a perfect combination if you have automatic processes or other tools tha
 
 Mollie uses the Shopware 6 API.
 This means that the credentials and tokens for the Shopware API are required to trigger these actions.
+
+> *(since 5.7.0)* The user or integration needs the permission to **edit orders** (`order:update`).
+> See [Admin Permissions](Admin-Permissions).
 
 > **Note (since 5.x):** The `trackingCarrier`, `trackingCode` and `trackingUrl` fields in
 > the examples below are still accepted for backwards compatibility, but they no longer
@@ -225,3 +259,29 @@ Don't forget, you can always edit the tracking information before sending it, or
 Ship the order and you should now immediately see the shipment along with tracking information in the Mollie Dashboard.
 
 [<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipment/mollie-shipments.png">]()
+
+## Mollie tab of the order
+
+The Mollie tab in the order detail page of the Administration shows the Mollie data of the order
+and contains the Mollie actions, such as "Ship through Mollie" and the Refund Manager.
+
+### Fetch Mollie data
+
+*(since 5.6.0)* The button "Fetch Mollie data" loads the current status of the latest payment
+of the order from Mollie and updates the payment status in Shopware, just like a webhook from Mollie would do.
+
+This is helpful if a webhook could not reach your shop and the payment status in Shopware is outdated.
+Unsaved changes of the order are saved before the data is fetched.
+
+<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipment/mollie-tab-fetch-data.png" width="600px"/>
+
+### Edit Mollie data
+
+*(since 5.7.0)* For exceptional cases, e.g. when something went wrong during the payment,
+the **Mollie Payment ID** and the **Mollie Order ID** of an order can be corrected afterwards in the Mollie tab.
+This requires the permission to edit orders.
+
+> ⚠️ Only edit this data if you know what you are doing. Wrong IDs break payment status updates,
+> refunds and shipments. The changes are only stored in Shopware and are not sent to Mollie.
+
+<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/shipment/mollie-tab-edit-data.png" width="600px"/>

@@ -26,7 +26,7 @@ It gives you a public URL such as this: https://123456789.ngrok.io
 All you need to do, is to add that domain to the root Shopware `.env`
 
 ```ruby 
-MOLLIE_SHOP_DOMAIN=123456789.ngrok.io
+MOLLIE_SHOP_DOMAIN=https://123456789.ngrok.io
 ```
 
 Now simply create a new order in your local Shopware shop, and you will see that

@@ -13,12 +13,10 @@
         + [Focus Color in Editing Matrix](#focus-color-in-editing-matrix)
         + [Rounding Checks](#rounding-checks)
 - [2. Shopware API](#2-shopware-api)
-    * [Operational](#operational)
-        + [Full Refund](#full-refund-1)
-        + [Partial Refund](#partial-refund)
-    * [Technical](#technical)
-        + [Get Refund Data (Refund Manager)](#get-refund-data--refund-manager-)
-        + [Start Refund (Refund Manager)](#start-refund--refund-manager-)
+    * [Get Refund Data](#get-refund-data)
+    * [Start Refund](#start-refund)
+    * [Cancel Refund](#cancel-refund)
+    * [Removed endpoints](#removed-endpoints)
 - [3. Flow Builder](#3-flow-builder)
 - [4. Shopware Return Management ](#4-shopware-return-management)
 
@@ -59,7 +57,7 @@ The Refund Manager can be found in the `Mollie` section within the order in the 
 > **Mollie tab** in the order detail view. In earlier versions they were shown directly
 > when opening an order.
 
-<img width="976" height="252" alt="image" src="https://github.com/user-attachments/assets/0da38696-1f9b-4889-9c90-53a1132c5082" />
+<img src="https://raw.githubusercontent.com/wiki/mollie/Shopware6/img/refund/mollie-tab.png" width="600px"/>
 
 
 
@@ -69,10 +67,10 @@ This will open a modal with the full Refund Manager.
 
 The Refund Manager consists of 3 areas.
 
-It shows you all line items and deliveries of your cart inside our "Editing Matrix" that can be used to prepare a refund.
-The center area contains all kinds of instructions along with the actual working area to start and finish a refund.
-In the bottom you see a list of all existing refunds. These refunds will be fetched directly from the Mollie Dashboard.
+At the top it shows you all line items and deliveries of your cart inside our "Editing Matrix" that can be used to prepare a refund.
+Below you see a list of all existing refunds. These refunds will be fetched directly from the Mollie Dashboard.
 This means that it does not only show refunds made inside Shopware, but also refunds that have been created in the Mollie Dashboard.
+The bottom area contains all kinds of instructions along with the actual working area to start and finish a refund.
 
 Let's start with a few refunds.
 
@@ -242,169 +240,48 @@ This one tells you that there is a slight difference, and allows you to easily a
 
 ## 2. Shopware API
 
-You can also use our simple HTTP API endpoints to trigger either a full or a partial refunds.
+You can also use our HTTP API endpoints to start refunds.
 This is a perfect combination if you have automatic processes or other tools that you want to integrate.
 
-Mollie uses the Shopware 6 API.
+Mollie uses the Shopware 6 Admin API.
 This means that the credentials and tokens for the Shopware API are required to trigger these actions.
+All endpoints require the Shopware order ID (not the order number).
+These are the same endpoints that are used by the Refund Manager in the Administration.
 
-We differ between 2 types of APIs in our plugin.
-The `operational` API endpoints are meant to work in an easy and logical way.
-This means that you can simply provide parameters that 3rd party systems usually know, like the order number, amount and more.
-The `technical` API endpoints however require the knowledge of internal Shopware IDs and information.
-These are also used in our Shopware Administration modules.
+> *(since 5.7.0)* Creating and cancelling refunds through the API requires the matching
+> Refund Manager permission (CREATE / DELETE) in the role of the user or integration.
+> See [Admin Permissions](Admin-Permissions).
 
+#### Get Refund Data
 
-> FOR FULL SAMPLES, PLEASE SEE OUR SWAGGER PROJECT IN THE PLUGIN REPOSITORY!
+Returns the current refund data of an order: the totals (remaining, refunded, pending refunds,
+voucher amount, rounding difference), the line items with their already refunded quantities
+and amounts, and the list of refunds at Mollie.
 
-### Operational
-
-#### Full Refund
-
-Use this URL and provide the Shopware order number to start a full refund of your order.
-You can also add a custom description, so you know what this refund was all about.
-
-```ruby 
-# Full Refund
-/api/mollie/refund/order?number=(swOrderNumber)
-
-# Full Refund with custom description
-/api/mollie/refund/order?number=(swOrderNumber)&description=(description)
+```ruby
+POST /api/_action/mollie/order/refund-overview
 ```
 
-#### Partial Refund
-
-Use this URL and provide the Shopware order number as well as a custom amount for the partial refund.
-The custom description parameter is also available here.
-
-```ruby 
-# Partial Refund
-/api/mollie/refund/order?number=(swOrderNumber)&amount=(amount)
-
-# Partial Refund with custom description
-/api/mollie/refund/order?number=(swOrderNumber)&amount=(amount)&description=(description)
-```
-
-### Technical
-
-#### Get Refund Data (Refund Manager)
-
-You can request the current aggregated refund data of a specific order.
-This is the request that is also used for the Refund Manager in the Administration.
-
-```ruby 
-POST /api/_action/mollie/refund-manager/data
-```
-
-Use this JSON request body.
-
-```ruby 
+```json
 {
    "orderId" : "sw-order-id-123"
 }
 ```
 
-This is a sample response with prepared data from the Refund Manager
+#### Start Refund
 
-```ruby 
-{
-  "totals": {
-    "remaining": 25,
-    "voucherAmount": 0,
-    "pendingRefunds": 19.99,
-    "refunded": 0
-  },
-  "cart": [
-    {
-      "refunded": 1,
-      "shopware": {
-        "id": "xxx",
-        "label": "T-Shirt",
-        "unitPrice": 19.99,
-        "quantity": 1,
-        "totalPrice": 19.99,
-        "discountedPrice": 19.99,
-        "productNumber": "SWDEMO10007.1",
-        "promotion": {
-          "discount": 0,
-          "quantity": 0
-        },
-        "isPromotion": false,
-        "isDelivery": false
-      }
-    },
-    {
-      "refunded": 0,
-      "shopware": {
-        "id": "xxx",
-        "label": "Express",
-        "unitPrice": 0,
-        "quantity": 1,
-        "totalPrice": 0,
-        "discountedPrice": 0,
-        "productNumber": "SHIPPING",
-        "promotion": {
-          "discount": 0,
-          "quantity": 0
-        },
-        "isPromotion": false,
-        "isDelivery": true
-      }
-    }
-  ],
-  "refunds": [
-    {
-      "id": "re_xxx",
-      "orderId": "ord_xxx",
-      "paymentId": "tr_xxx",
-      "amount": {
-        "value": "19.99",
-        "currency": "EUR"
-      },
-      "settlementAmount": {
-        "value": "-19.99",
-        "currency": "EUR"
-      },
-      "description": "Refunded through Shopware. Order number: 10031",
-      "createdAt": "2022-03-29T08:03:57+00:00",
-      "status": "pending",
-      "isFailed": false,
-      "isPending": true,
-      "isProcessing": false,
-      "isQueued": false,
-      "isTransferred": false,
-      "metadata": {
-        "type": "full",
-        "composition": [
-          {
-            "swLineId": "xxx",
-            "mollieLineId": "odl_1.xxx",
-            "swReference": "SWDEMO10007.1",
-            "quantity": 1,
-            "amount": 19.99
-          }
-        ]
-      }
-    }
-  ]
-}
-```
+Starts a full or partial refund, optionally with line items and stock reset.
 
-#### Start Refund (Refund Manager)
-
-If you want to use the refund manager as service, and start to refund quantities, or even reset the stock,
-then simply use this API endpoint for this.
-
-```ruby 
+```ruby
 POST /api/_action/mollie/refund
 ```
 
-Please send these as JSON body in the POST request.
-
-```ruby 
+```json
 {
    "orderId" : "sw-order-id-123",
    "amount": 15,
+   "description": "Refund for damaged item",
+   "internalDescription": "Ticket #4711",
    "items" : [
       {
         "id" : "sw-order-item-id-123",
@@ -419,9 +296,34 @@ Please send these as JSON body in the POST request.
 The JSON above is the full representation.
 Please keep in mind there are different options you have.
 
-If you skip the amount and the items, then a full refund will be created for the order.
+* If you skip the amount and the items, then a full refund will be created for the order.
+* If you provide an amount, but no items, then a refund based only on a custom amount will be done without any items.
+* `description` is sent to Mollie, `internalDescription` is only stored in Shopware.
 
-If you provide an amount, but no items, then a refund based only on a custom amount will be done without any items.
+#### Cancel Refund
+
+Cancels a pending refund at Mollie. A credit note that was created for this refund is cancelled as well.
+
+```ruby
+POST /api/_action/mollie/refund/cancel
+```
+
+```json
+{
+   "orderId" : "sw-order-id-123",
+   "refundId" : "re_xxx"
+}
+```
+
+#### Removed endpoints
+
+> **Removed in 5.0:** The following endpoints do no longer exist.
+> Please use the endpoints above instead.
+>
+> | Endpoint | Replacement |
+> |----------|-------------|
+> | `/api/mollie/refund/order?number=(swOrderNumber)&amount=(amount)&description=(description)` (refund by order number) | `POST /api/_action/mollie/refund` with the Shopware order ID |
+> | `POST /api/_action/mollie/refund-manager/data` | `POST /api/_action/mollie/order/refund-overview` |
 
 ## 3. Flow Builder
 
@@ -460,3 +362,15 @@ Shopware Administration.
 Don't forget, you can cancel pending refunds within 2 hours.
 This is also automated, so if you change the status of the return to "cancelled" this will also trigger a cancellation inside Mollie.
 However, we recommend reviewing the pending refund in the Mollie Dashboard or within the Mollie Refund Manager in the Administration.
+
+> *(since 5.5.0)* For partial refunds, the amount that you set in the Shopware Return Management
+> is refunded at Mollie.
+
+### Disable the Return Management integration
+
+*(since 5.5.0)* If you use the Shopware Return Management only for your return processes, but don't
+want it to trigger refunds at Mollie, enable the option **"Disable Return Management integration"**
+in the Refund Manager section of the [Plugin Configuration](Plugin-configuration#Refund-Manager).
+
+If enabled, Mollie no longer creates or cancels a refund when a return is processed in the
+Shopware Return Management. Refunds then have to be created manually in the Mollie Refund Manager.

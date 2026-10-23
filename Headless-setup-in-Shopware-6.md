@@ -18,11 +18,18 @@ This is used for Webhooks as well as Return URLs after the customer paid for an 
 
 Here is a list of URLs that need to be available for the Mollie API and your customer's browsers:
 
-* /api/mollie/webhook/*
-* /api/mollie/return/*
+* /api/mollie/webhook/* (payment and subscription webhooks)
+* /api/mollie/payment/return/* (return URL after the payment)
 * /payment/finalize-transaction (shopwares redirect URL)
 
 Once this is configured, our automatic route detection does the rest for you.
+
+> **Since 5.4.0:** For Store API requests the webhook and return URLs are built from the
+> `APP_URL` of your Shopware installation, not from the host of the incoming request.
+> In a headless setup the Store API request usually comes from your storefront server or
+> proxy (e.g. a Nuxt server), so the old URLs pointed to a host Mollie could not reach.
+> Please make sure `APP_URL` contains the **public domain** of your Shopware backend.
+> If `APP_URL` is not set or points to `localhost`, the URLs are built as before.
 
 ## Automatic Route Detection
 
@@ -48,7 +55,7 @@ Webhooks from Mollie are also sent to the route in your TWIG Storefront (/mollie
 
 A PWA or headless Storefront will use the API urls for the transaction in Mollie.
 When starting a payment, the customer will again be sent to Mollie.
-After the payment, the customer is sent to the public API endpoint (/api/mollie/return) where Shopware automatically detects the
+After the payment, the customer is sent to the public API endpoint (/api/mollie/payment/return) where Shopware automatically detects the
 provided finishURL and errorURL that is passed on, and forward the customer to that URL (of your PWA shop for instance).
 This is a defined way by Shopware.
 Webhooks from Mollie are then also sent to the API routes (/api/mollie/webhook) which has nothing to do with your PWA or headless domains.
@@ -84,6 +91,42 @@ Therefore we have integrated a full Swagger playground that also includes a sepa
 >   The former separate URL for storing the token is no longer used.
 > * **Mandate ID / POS terminal ID:** provide `mandateId` and `terminalId` as body
 >   parameters in the checkout request. The former separate URLs are deprecated.
+
+### Store API routes
+
+These are the Store API routes of the plugin (version 5.7.0):
+
+| Area | Routes |
+|------|--------|
+| Configuration | `GET /store-api/mollie/config` |
+| Apple Pay Direct | `/store-api/mollie/applepay/enabled`, `/id`, `/validate`, `/cart`, `/shipping-methods`, `/shipping-method`, `/pay`, `/restore-cart` |
+| PayPal Express | `/store-api/mollie/paypal-express/start`, `/finish`, `/cancel` |
+| Mandates (stored credit cards) | `/store-api/mollie/mandates/{customerId}`, `/store-api/mollie/mandate/revoke/{customerId}/{mandateId}` |
+| POS terminals | `/store-api/mollie/pos/terminals` |
+| Subscriptions | `/store-api/mollie/subscription` (list), `/store-api/mollie/subscription/{subscriptionId}/cancel`, `/pause`, `/resume`, `/skip`, `/billing/update`, `/shipping/update`, `/payment/update`, `/payment/update/finish` |
+| No longer used / deprecated | `/store-api/mollie/creditcard/store-token/{customerId}/{cardToken}` (no longer used), `/store-api/mollie/creditcard/store-mandate-id/{customerId}/{mandateId}` and `/store-api/mollie/pos/store-terminal/{customerId}/{terminalId}` (deprecated) – use `creditCardToken`, `mandateId` and `terminalId` in the checkout request instead (see above). |
+
+Please check the Swagger documentation (see below) for methods, parameters and responses.
+
+### Config route
+
+`GET /store-api/mollie/config` returns the Mollie settings of the current sales channel
+that a headless storefront needs, e.g. to initialize Mollie Components:
+
+```json
+{
+    "profileId": "pfl_xxxxxxxx",
+    "testMode": true,
+    "locale": "en_GB",
+    "oneClickPayments": false,
+    "creditCardComponents": true,
+    "apiAlias": "mollie_payments_config"
+}
+```
+
+*(since 5.6.0)* `creditCardComponents` tells you whether "Enable Credit Card Components" is
+active in the [Plugin Configuration](Plugin-configuration#credit-card). If it is disabled,
+the customer enters the card data on the Mollie payment page instead.
 
 Swagger allows you to interactively browse and use the API within a web application (in your browser).
 We have integrated an easy to use Docker setup for Swagger.

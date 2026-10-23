@@ -52,7 +52,7 @@ It's still possible to add a new card.
 ### Account
 
 Customers need to be able to see their cards and also be able to remove them.
-The payment method page in the account automatically shows all saved cards, if existing.
+The page "Saved cards" in the customer account shows all saved cards, if existing.
 
 They can then be deleted by the customer.
 

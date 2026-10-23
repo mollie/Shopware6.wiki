@@ -1,36 +1,52 @@
-If you are using the new Shopware 6.5 please keep in mind that the ZIP file of the plugin supports Shopware 6.4 and 6.5 out of the box.
-T his means that Administration artifacts are built using Shopware 6.4 which also works in Shopware 6.5.
+Since plugin version 5.0 the plugin uses the **native Shopware JavaScript build** for the
+Administration and the Storefront. There is no custom webpack build anymore.
 
-Our storefront artifacts are built using a custom webpack implementation that creates a separate **mollie-payments.js** file
-that is loaded in the storefront.
+Support for Shopware 6.4 was dropped, so the former *Javascript* setting in the plugin configuration
+("Use Shopware Default Javascript") has been removed as well (see [Plugin Configuration](Plugin-configuration)).
 
-If you do not want to use this additional resource (e.g. for agencies), you can revert to the Shopware default behaviour by enabling this in the plugin configuration.
+## How the artifacts are built
 
-Afterwards please run the Shopware command to rebuild the storefront artifacts.
+The release ZIP is built with the [shopware-cli](https://github.com/shopware/shopware-cli)
+(`make release` in the plugin repository). It builds the Administration and Storefront JavaScript
+the same way Shopware builds the JavaScript of any other plugin.
 
-```ruby 
-`bin/build-storefront.sh`
+If you install the plugin from the ZIP file (Shopware Store or Github Releases), all artifacts
+are already included and you don't need to build anything.
+
+If you install the plugin with Composer or from the Github sources, please build the
+JavaScript like for every other plugin, e.g. with the Shopware build scripts:
+
+```ruby
+bin/build-administration.sh
+bin/build-storefront.sh
 ```
 
 ## File Overview
 
 ### Resources/public/administration/
 
-This file comes with all pre-built administration JS and CSS classes.
-They are built on Shopware 6.4 to support both Shopware 6.4 and 6.5.
+This folder contains the pre-built Administration JS and CSS files.
 
-### Resources/public/static/js/mollie-payments.js
+### Resources/app/storefront/dist/storefront/js/
 
-This is our pre-built custom webpack JS for the storefront.
-It's used by both Shopware 6.4 and 6.5, by fetching it as additional resource.
+This folder contains the pre-built Storefront JS, which is included in the Shopware storefront
+bundle (`theme:compile`) like the JavaScript of every other plugin.
 
-### Resources/app/storefront/dist/storefront
+To support all Shopware versions with the same ZIP file, the file exists in two locations:
 
-This is removed, and that's OK.
-We use our custom storefront webpack to build the JS and CSS files.
-However, if you want to use the "all.js", you can turn ON the Shopware default Javascript way.
+| File | Used by |
+|------|---------|
+| `js/mollie-payments/mollie-payments.js` | Shopware 6.6 and 6.7 |
+| `js/mollie-payments.js` | Shopware 6.5 |
 
-In this case, you need to build your storefront as described above.
-This will automatically lead to the creation of files in this folder, which are then further on copied to the public directory of Shopware.
+Both files are identical.
 
-The custom webpack JS file still exists, but is not used anymore in the TWIG storefront.
+## Before 5.0 (deprecated)
+
+> ⚠️ **Deprecated:** This only applies to plugin versions before 5.0.
+>
+> To support Shopware 6.4 and 6.5 with the same ZIP file, the Storefront artifacts were built with a
+> custom webpack implementation that created a separate `Resources/public/static/js/mollie-payments.js`
+> file, which was loaded in the storefront via Twig. With the plugin configuration
+> "Use Shopware Default Javascript" you could switch to the Shopware default behaviour (`all.js`).
+> Both the custom webpack build and this configuration have been removed in 5.0.

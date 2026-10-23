@@ -3,6 +3,7 @@
 </p>
 
 > Attention, this payment method has been deprecated and is now available inside Klarna ONE!
+> Since 5.x this payment method is no longer part of the plugin. Please use [Klarna](Klarna-One) instead.
 
 Klarna "Pay Later" allows your customers to order in your shop, and pay the amount later.
 
